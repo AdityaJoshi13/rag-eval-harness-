@@ -19,7 +19,7 @@ from functools import lru_cache
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompt_values import ChatPromptValue
 from langchain_core.prompts import ChatPromptTemplate
-from langchain_core.runnables import Runnable, RunnableLambda, RunnableParallel, RunnablePassthrough
+from langchain_core.runnables import Runnable, RunnableBranch, RunnableLambda, RunnableParallel, RunnablePassthrough
 
 from .text import tokens
 
@@ -109,12 +109,25 @@ def make_llm(spec: str | None = None) -> Runnable:
     return extractive_llm()
 
 
-def rag_chain(retriever, llm: Runnable) -> Runnable:
-    """Returns {"answer", "docs"} so the caller can show sources and score faithfulness."""
+def rag_chain(retriever, llm: Runnable, gate=None) -> Runnable:
+    """Returns {"answer", "docs"} so the caller can show sources and score faithfulness.
+
+    With a gate, the chain first checks whether the retrieved chunks can answer the question;
+    when they can't, it returns "I don't know" without calling the LLM (RunnableBranch).
+    """
     retrieve = RunnableParallel(docs=retriever, question=RunnablePassthrough())
     answer = ({"context": lambda x: format_docs(x["docs"]), "question": lambda x: x["question"]}
               | PROMPT | llm | StrOutputParser())
-    return retrieve | RunnablePassthrough.assign(answer=answer)
+    with_answer = RunnablePassthrough.assign(answer=answer)
+    if gate is None:
+        return retrieve | with_answer
+
+    def check(x):
+        ok, score = gate.answerable(x["question"], x["docs"])
+        return {**x, "answerable": ok, "gate_score": score}
+
+    abstain = RunnableLambda(lambda x: {**x, "answer": "I don't know"})
+    return retrieve | RunnableLambda(check) | RunnableBranch((lambda x: x["answerable"], with_answer), abstain)
 
 
 def closed_book_chain(llm: Runnable) -> Runnable:

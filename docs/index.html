@@ -92,7 +92,7 @@ function chart(r) {
 
 function generation(g) {
   const names = Object.keys(g.configs);
-  const cols = [["f1", "F1"], ["exact_match", "Exact match"], ["abstain_on_unanswerable", "Says “I don't know” when it should"],
+  const cols = [["overall_f1", "Overall score"], ["f1", "F1 (answerable)"], ["exact_match", "Exact match"], ["abstain_on_unanswerable", "Says “I don't know” when it should"],
                 ["false_abstain_on_answerable", "Refuses answerable"], ["faithfulness", "Faithfulness"], ["mean_latency_s", "Seconds / question"]];
   let h = `<p class="note">${g.questions} questions (${g.answerable} answerable, ${g.unanswerable} unanswerable), answered by <code>${esc(g.llm)}</code> on a ${esc(g.machine)}.</p><table><tr><th>Set-up</th>` +
           cols.map(c => `<th>${c[1]}</th>`).join("") + "</tr>";
@@ -119,7 +119,7 @@ async function load(name) { try { const r = await fetch(`data/${name}.json`); re
     const bestName = Object.keys(r.configs).reduce((a, b) => r.configs[a]["mrr@10"] >= r.configs[b]["mrr@10"] ? a : b);
     const k = [["Questions evaluated", r.questions.toLocaleString()], ["Chunks indexed", r.chunks.toLocaleString()],
                [`Best hit@5 (${bestName})`, pct(r.configs[bestName]["hit@5"])], [`Best MRR@10 (${bestName})`, r.configs[bestName]["mrr@10"].toFixed(3)]];
-    if (g) { const bg = Object.keys(g.configs).reduce((a, b) => g.configs[a].f1 >= g.configs[b].f1 ? a : b); k.push([`Answer F1 (${bg})`, pct(g.configs[bg].f1)]); }
+    if (g) { const sc = n => g.configs[n].overall_f1 ?? g.configs[n].f1; const bg = Object.keys(g.configs).reduce((a, b) => sc(a) >= sc(b) ? a : b); k.push([`Overall answer score (${bg})`, pct(sc(bg))]); }
     document.getElementById("kpis").innerHTML = k.map(([l, v]) => `<div class="kpi"><b>${v}</b><span>${esc(l)}</span></div>`).join("");
     retrievalTable(r); chart(r);
   }

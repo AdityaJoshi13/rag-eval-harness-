@@ -13,6 +13,7 @@ from datetime import date
 from statistics import mean, median
 
 from . import config, data
+from .abstain import load_gate
 from .generate import closed_book_chain, format_docs, make_llm, rag_chain
 from .metrics import generation_metrics, rank_of_gold, retrieval_metrics
 from .pipeline import configurations, ensure_index
@@ -66,7 +67,9 @@ def run_generation(n: int = 150, unanswerable_share: float = 0.2, llm_spec: str 
     samples = {q.qid: {"question": q.question, "answers": q.answers, "title": q.title, "outputs": {}} for q in qs}
     for name in configs:
         rows, lat = [], []
-        chain = closed_book_chain(llm) if name == "closed-book" else rag_chain(RAGRetriever(searcher=searchers[name]), llm)
+        base, _, gate_kind = name.partition("+gate:")
+        gate = load_gate(gate_kind) if gate_kind else None
+        chain = closed_book_chain(llm) if name == "closed-book" else rag_chain(RAGRetriever(searcher=searchers[base]), llm, gate)
         for i, q in enumerate(qs, 1):
             t = time.perf_counter()
             res = chain.invoke(q.question)

@@ -1,0 +1,19 @@
+{
+  "tuning_questions": 600,
+  "answerable": 300,
+  "unanswerable": 300,
+  "retriever": "hybrid-neural+ce",
+  "excluded": "the 150-question evaluation sample",
+  "reader": {
+    "threshold": 1.3864,
+    "balanced_accuracy": 0.8367,
+    "keeps_answerable": 0.8967,
+    "abstains_unanswerable": 0.7767
+  },
+  "rerank": {
+    "threshold": 5.0312,
+    "balanced_accuracy": 0.63,
+    "keeps_answerable": 0.6267,
+    "abstains_unanswerable": 0.6333
+  }
+}

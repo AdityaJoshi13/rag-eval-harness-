@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import os
 import time
 from functools import lru_cache
 
@@ -13,6 +14,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from . import __version__, config
+from .abstain import load_gate
 from .generate import make_llm, rag_chain
 from .pipeline import configurations, ensure_index
 from .retrieval import RAGRetriever
@@ -47,6 +49,13 @@ def _state():
     return configurations(), make_llm()
 
 
+@lru_cache(maxsize=1)
+def _gate():
+    """RAG_GATE=reader (needs requirements-models.txt) or rerank turns on the "I don't know" gate."""
+    kind = os.environ.get("RAG_GATE")
+    return load_gate(kind) if kind else None
+
+
 @app.get("/health")
 def health():
     confs, llm = _state()
@@ -59,7 +68,7 @@ def query(q: Query):
     if q.retriever not in confs:
         raise HTTPException(400, f"unknown retriever {q.retriever!r}; choose from {list(confs)}")
     t = time.perf_counter()
-    res = rag_chain(RAGRetriever(searcher=confs[q.retriever], k=q.k), llm).invoke(q.question)
+    res = rag_chain(RAGRetriever(searcher=confs[q.retriever], k=q.k), llm, _gate()).invoke(q.question)
     return Answer(
         answer=res["answer"], retriever=confs[q.retriever].name, llm=llm.name,
         latency_ms=round((time.perf_counter() - t) * 1000, 1),

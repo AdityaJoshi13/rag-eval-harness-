@@ -69,3 +69,21 @@ def test_langchain_rag_chain_returns_answer_and_sources():
     out = rag_chain(retriever, extractive_llm()).invoke("When did Norman rule in England begin?")
     assert "1066" in out["answer"]
     assert out["docs"][0].metadata["chunk_id"] == "d#0" and "score" in out["docs"][0].metadata
+
+
+def test_gate_branches_to_abstain_without_calling_llm():
+    from rag_eval.abstain import RerankScoreGate
+    calls = []
+    llm = RunnableLambda(lambda pv: calls.append(1) or "1066")
+    retriever = RAGRetriever(searcher=BM25Search(docs()), k=2)
+    out = rag_chain(retriever, llm, RerankScoreGate(threshold=1e9)).invoke("When did Norman rule in England begin?")
+    assert out["answer"] == "I don't know" and calls == []
+    out = rag_chain(retriever, llm, RerankScoreGate(threshold=-1e9)).invoke("When did Norman rule in England begin?")
+    assert out["answer"] == "1066" and calls == [1]
+
+
+def test_overall_f1_counts_abstention_on_unanswerable():
+    rows = [{"answers": ["1066"], "prediction": "1066", "context": "1066", "answerable": True},
+            {"answers": [], "prediction": "I don't know", "context": "", "answerable": False},
+            {"answers": [], "prediction": "Paris", "context": "", "answerable": False}]
+    assert round(generation_metrics(rows)["overall_f1"], 4) == round(2 / 3, 4)
