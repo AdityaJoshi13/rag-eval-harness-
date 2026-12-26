@@ -1,0 +1,5486 @@
+{
+  "date": "2026-12-26",
+  "dataset": "SQuAD 2.0 dev",
+  "llm": "hf:Qwen/Qwen2.5-1.5B-Instruct",
+  "questions": 150,
+  "answerable": 120,
+  "unanswerable": 30,
+  "machine": "x86_64 CPU",
+  "configs": {
+    "closed-book": {
+      "n_answerable": 120,
+      "n_unanswerable": 30,
+      "exact_match": 0.1,
+      "f1": 0.1581,
+      "abstain_on_unanswerable": 0,
+      "false_abstain_on_answerable": 0.0417,
+      "mean_latency_s": 1.9
+    },
+    "bm25": {
+      "n_answerable": 120,
+      "n_unanswerable": 30,
+      "exact_match": 0.6167,
+      "f1": 0.7226,
+      "abstain_on_unanswerable": 0.0333,
+      "false_abstain_on_answerable": 0.025,
+      "faithfulness": 0.9813,
+      "answer_in_context": 0.9417,
+      "mean_latency_s": 6.81
+    },
+    "hybrid-neural+ce": {
+      "n_answerable": 120,
+      "n_unanswerable": 30,
+      "exact_match": 0.6833,
+      "f1": 0.7732,
+      "abstain_on_unanswerable": 0,
+      "false_abstain_on_answerable": 0.0083,
+      "faithfulness": 0.967,
+      "answer_in_context": 0.9917,
+      "mean_latency_s": 6.68
+    }
+  },
+  "samples": [
+    {
+      "question": "Where did France focus its efforts to rebuild its empire?",
+      "answers": [
+        "Africa",
+        "North and West Africa",
+        "North and West Africa, as well as South-East Asia,",
+        "North and West Africa, as well as South-East Asia, with other conquests in Central and East Africa, as well as the South Pacific"
+      ],
+      "title": "Imperialism",
+      "outputs": {
+        "closed-book": {
+          "answer": "Indochina",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "North and West Africa, as well as South-East Asia, with other conquests in Central and East Africa, as well as the South Pacific.",
+          "sources": [
+            "31-23#0",
+            "33-39#0",
+            "31-25#0",
+            "31-32#0",
+            "28-39#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "North and West Africa, as well as South-East Asia, with other conquests in Central and East Africa, as well as the South Pacific.",
+          "sources": [
+            "31-23#0",
+            "33-39#0",
+            "31-25#0",
+            "31-32#0",
+            "5-25#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What protestant religions made Northern European counties safe for Huguenot immigration?",
+      "answers": [
+        "Lutheran and Reformed"
+      ],
+      "title": "Huguenot",
+      "outputs": {
+        "closed-book": {
+          "answer": "Lutheranism and Calvinism",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Protestant European nations",
+          "sources": [
+            "5-30#0",
+            "5-33#0",
+            "5-27#1",
+            "5-39#0",
+            "2-9#0"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "Lutheran and Reformed",
+          "sources": [
+            "5-33#0",
+            "5-42#0",
+            "5-30#0",
+            "5-25#0",
+            "5-19#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "BQP and QMA are examples of complexity classes most commonly associated with what type of Turing machine?",
+      "answers": [
+        "quantum"
+      ],
+      "title": "Computational complexity theory",
+      "outputs": {
+        "closed-book": {
+          "answer": "Quantum Turing machines.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "quantum Turing machine",
+          "sources": [
+            "1-26#0",
+            "1-12#1",
+            "1-13#0",
+            "1-24#0",
+            "1-17#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "quantum Turing machines",
+          "sources": [
+            "1-26#0",
+            "1-14#0",
+            "1-24#0",
+            "1-33#0",
+            "1-12#1"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What was Apple Talk ",
+      "answers": [
+        "a proprietary suite of networking protocols developed by Apple Inc",
+        "a proprietary suite of networking protocols developed by Apple Inc. in 1985",
+        "proprietary suite of networking protocols"
+      ],
+      "title": "Packet switching",
+      "outputs": {
+        "closed-book": {
+          "answer": "AppleTalk was a networking protocol for local area networks (LANs) developed by Apple Computer in the late 1980s.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "proprietary suite of networking protocols developed by Apple Inc. in 1985 for Apple Macintosh computers.",
+          "sources": [
+            "13-9#0",
+            "13-4#0",
+            "17-15#0",
+            "34-18#0",
+            "34-19#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "proprietary suite of networking protocols developed by Apple Inc. in 1985 for Apple Macintosh computers.",
+          "sources": [
+            "13-9#0",
+            "13-15#0",
+            "13-4#0",
+            "13-0#0",
+            "17-15#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What happens when bathocyroe and ocyropsis clap their lobes together?",
+      "answers": [
+        "expelled water drives them backwards very quickly",
+        "jet of expelled water drives them backwards very quickly",
+        "jet of expelled water drives them backwards very quickly."
+      ],
+      "title": "Ctenophora",
+      "outputs": {
+        "closed-book": {
+          "answer": "I don't know.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "they drive themselves backwards very quickly",
+          "sources": [
+            "11-17#0",
+            "11-16#0",
+            "15-0#1",
+            "24-31#0",
+            "34-31#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "they can escape from danger by clapping their lobes",
+          "sources": [
+            "11-17#0",
+            "11-16#0",
+            "11-23#0",
+            "11-21#0",
+            "11-12#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "The Amazon region is home to how many species of insect?",
+      "answers": [
+        "2.5 million",
+        "about 2.5 million"
+      ],
+      "title": "Amazon rainforest",
+      "outputs": {
+        "closed-book": {
+          "answer": "395,000 species",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "2.5 million",
+          "sources": [
+            "10-8#0",
+            "10-9#0",
+            "10-10#0",
+            "2-20#0",
+            "10-0#1"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "2.5 million",
+          "sources": [
+            "10-8#0",
+            "10-9#0",
+            "10-0#1",
+            "10-10#0",
+            "10-0#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "Of what group in the periodic table is oxygen a member?",
+      "answers": [
+        "chalcogen",
+        "the chalcogen group"
+      ],
+      "title": "Oxygen",
+      "outputs": {
+        "closed-book": {
+          "answer": "Chalcogen",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Chalcogen group",
+          "sources": [
+            "7-0#0",
+            "30-34#1",
+            "30-15#0",
+            "7-38#0",
+            "7-33#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Chalcogen group",
+          "sources": [
+            "7-0#0",
+            "7-38#0",
+            "7-39#0",
+            "7-18#0",
+            "7-38#1"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "Which Spanish officer established the settlement at St. Augustine?",
+      "answers": [
+        "Pedro Men\u00e9ndez de Avil\u00e9s"
+      ],
+      "title": "Huguenot",
+      "outputs": {
+        "closed-book": {
+          "answer": "Ponce de Le\u00f3n",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Pedro Men\u00e9ndez de Avil\u00e9s",
+          "sources": [
+            "21-4#1",
+            "21-4#0",
+            "5-26#0",
+            "5-27#0",
+            "5-27#1"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Pedro Men\u00e9ndez de Avil\u00e9s",
+          "sources": [
+            "5-27#0",
+            "5-26#0",
+            "21-4#0",
+            "5-27#1",
+            "21-4#1"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What did a greedy merchant do to the mermaid?",
+      "answers": [
+        "captured",
+        "captured the mermaid"
+      ],
+      "title": "Warsaw",
+      "outputs": {
+        "closed-book": {
+          "answer": "He ate her.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "captured the mermaid",
+          "sources": [
+            "32-46#0",
+            "32-45#0",
+            "14-0#0",
+            "32-4#0",
+            "24-10#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "captured the mermaid",
+          "sources": [
+            "32-46#0",
+            "32-45#0",
+            "32-4#0",
+            "24-10#0",
+            "33-17#1"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "Where does the Rhine river's measurement begin?",
+      "answers": [
+        "Old Rhine Bridge",
+        "Old Rhine Bridge at Constance",
+        "the Old Rhine Bridge at Constance"
+      ],
+      "title": "Rhine",
+      "outputs": {
+        "closed-book": {
+          "answer": "Basel",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Constance",
+          "sources": [
+            "28-32#0",
+            "28-25#0",
+            "28-2#0",
+            "28-13#0",
+            "28-15#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Old Rhine Bridge at Constance",
+          "sources": [
+            "28-0#0",
+            "28-2#0",
+            "28-8#0",
+            "28-11#0",
+            "28-20#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What Swiss city was the center of the Calvinist movement?",
+      "answers": [
+        "Geneva"
+      ],
+      "title": "Huguenot",
+      "outputs": {
+        "closed-book": {
+          "answer": "Zurich",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Geneva",
+          "sources": [
+            "5-1#0",
+            "28-0#0",
+            "5-1#1",
+            "5-7#0",
+            "23-20#2"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Geneva",
+          "sources": [
+            "5-1#0",
+            "5-25#0",
+            "5-35#1",
+            "5-7#0",
+            "5-1#1"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "When are subject committees established?",
+      "answers": [
+        "at the beginning of each parliamentary session",
+        "beginning of each parliamentary session"
+      ],
+      "title": "Scottish Parliament",
+      "outputs": {
+        "closed-book": {
+          "answer": "Bylaws or charter of the organization.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "at the beginning of each parliamentary session",
+          "sources": [
+            "29-20#0",
+            "29-19#0",
+            "21-4#1",
+            "29-18#0",
+            "9-27#1"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "at the beginning of each parliamentary session",
+          "sources": [
+            "29-20#0",
+            "29-19#0",
+            "23-0#0",
+            "29-21#0",
+            "29-18#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "Persistent unemployment has what effect on long-term economic growth?",
+      "answers": [
+        "negative",
+        "negative effect"
+      ],
+      "title": "Economic inequality",
+      "outputs": {
+        "closed-book": {
+          "answer": "It hinders economic growth.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "High and persistent unemployment has a negative effect on subsequent long-run economic growth.",
+          "sources": [
+            "22-29#0",
+            "22-20#0",
+            "22-31#0",
+            "11-3#1",
+            "22-34#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "generates redistributive pressures and subsequent distortions, drives people to poverty, constrains liquidity limiting labor mobility, and erodes self-esteem promoting social dislocation,",
+          "sources": [
+            "22-29#0",
+            "22-20#0",
+            "22-35#0",
+            "22-31#0",
+            "22-28#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What implication can be derived for P and NP if P and co-NP are established to be unequal?",
+      "answers": [
+        "P is not equal to NP",
+        "not equal"
+      ],
+      "title": "Computational complexity theory",
+      "outputs": {
+        "closed-book": {
+          "answer": "If P \u2260 co-NP, then NP is strictly contained within co-NP.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "P \u2260 NP",
+          "sources": [
+            "1-38#0",
+            "1-39#0",
+            "1-35#0",
+            "1-32#1",
+            "1-32#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "P is not equal to NP.",
+          "sources": [
+            "1-38#0",
+            "1-39#0",
+            "1-34#0",
+            "1-35#0",
+            "1-32#1"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What is the problem attributed to defining if two finite graphs are isomorphic?",
+      "answers": [
+        "The graph isomorphism problem",
+        "graph isomorphism"
+      ],
+      "title": "Computational complexity theory",
+      "outputs": {
+        "closed-book": {
+          "answer": "Determining a bijection between vertices.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "The graph isomorphism problem",
+          "sources": [
+            "1-36#0",
+            "1-7#0",
+            "1-5#0",
+            "27-16#0",
+            "1-30#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Graph Isomorphism Problem",
+          "sources": [
+            "1-36#0",
+            "1-35#0",
+            "1-7#0",
+            "1-5#0",
+            "27-16#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What is located within this district?",
+      "answers": [
+        "the oldest street in the United States of America"
+      ],
+      "title": "Huguenot",
+      "outputs": {
+        "closed-book": {
+          "answer": "Buildings and infrastructure.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "restaurants, live theater and nightclubs, as well as several independent shops and bookstores, currently operating on or near Olive Avenue, and all within a few hundred",
+          "sources": [
+            "2-30#0",
+            "32-13#0",
+            "12-11#0",
+            "32-13#1",
+            "23-11#0"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "business districts",
+          "sources": [
+            "2-30#0",
+            "2-27#0",
+            "12-11#0",
+            "12-9#0",
+            "2-26#0"
+          ],
+          "gold_retrieved": false
+        }
+      }
+    },
+    {
+      "question": "What would be needed to host a larger population?",
+      "answers": [
+        "agriculture"
+      ],
+      "title": "Amazon rainforest",
+      "outputs": {
+        "closed-book": {
+          "answer": "More infrastructure.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "agriculture",
+          "sources": [
+            "10-5#0",
+            "13-16#0",
+            "29-33#1",
+            "14-7#1",
+            "13-13#1"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "agriculture",
+          "sources": [
+            "10-5#0",
+            "29-33#1",
+            "22-39#1",
+            "5-41#1",
+            "14-7#1"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What does ctenophora rely on for digestion and respiration?",
+      "answers": [
+        "water flow through the body cavity",
+        "\u03ba\u03c4\u03b5\u03af\u03c2 kteis 'comb' and \u03c6\u03ad\u03c1\u03c9 pher\u014d 'carry'"
+      ],
+      "title": "Ctenophora",
+      "outputs": {
+        "closed-book": {
+          "answer": "Ctenophora relies on tentacles for digestion and gills or book gills for respiration.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "water flow through the body cavity",
+          "sources": [
+            "11-0#1",
+            "11-11#0",
+            "11-0#0",
+            "9-16#0",
+            "9-3#2"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "water flow through the body cavity",
+          "sources": [
+            "11-0#1",
+            "11-11#0",
+            "11-0#0",
+            "11-7#0",
+            "11-5#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What molecules of the adaptive immune system only exist in jawed vertebrates?",
+      "answers": [
+        "immunoglobulins",
+        "immunoglobulins and T cell receptors"
+      ],
+      "title": "Immune system",
+      "outputs": {
+        "closed-book": {
+          "answer": "B cells",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "immunoglobulins and T cell receptors",
+          "sources": [
+            "25-37#0",
+            "25-47#0",
+            "25-4#0",
+            "25-15#0",
+            "25-3#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "immunoglobulins and T cell receptors",
+          "sources": [
+            "25-37#0",
+            "25-47#0",
+            "25-38#0",
+            "25-15#0",
+            "25-4#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What have the two different Islamist movements been described as oscillating between?",
+      "answers": [
+        "poles",
+        "two poles"
+      ],
+      "title": "Islamism",
+      "outputs": {
+        "closed-book": {
+          "answer": "Ideologies.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Islamization of society through state power seized by revolution or invasion; reformist pole Islamists work to Islamize society gradually \"from the bottom up\".",
+          "sources": [
+            "30-0#0",
+            "30-31#0",
+            "30-15#0",
+            "30-16#0",
+            "30-8#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Islamization of society through state power seized by revolution or invasion; gradual Islamization from the bottom up",
+          "sources": [
+            "30-0#0",
+            "30-31#0",
+            "30-2#0",
+            "30-8#0",
+            "30-1#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "According to reduction, if X and Y can be solved by the same algorithm then X performs what function in relationship to Y?",
+      "answers": [
+        "X reduces to Y",
+        "reduces"
+      ],
+      "title": "Computational complexity theory",
+      "outputs": {
+        "closed-book": {
+          "answer": "isomorphic",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "reduces to",
+          "sources": [
+            "1-29#0",
+            "1-31#0",
+            "27-22#0",
+            "27-25#0",
+            "1-32#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "reduces to",
+          "sources": [
+            "1-29#0",
+            "1-31#0",
+            "1-30#0",
+            "1-32#0",
+            "27-22#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What part of the Rhine flows through North Rhine-Westphalia?",
+      "answers": [
+        "Lower",
+        "Lower Rhine"
+      ],
+      "title": "Rhine",
+      "outputs": {
+        "closed-book": {
+          "answer": "The Rhine flows through the western part of North Rhine-Westphalia.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "The Lower Rhine",
+          "sources": [
+            "28-15#0",
+            "28-9#0",
+            "28-3#0",
+            "28-17#0",
+            "28-18#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Cologne, D\u00fcsseldorf, and Ruhr area",
+          "sources": [
+            "28-15#0",
+            "28-0#0",
+            "28-8#0",
+            "28-9#0",
+            "28-3#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What must the adoption of laws which will have legal effect in the EU have?",
+      "answers": [
+        "a proper legal basis"
+      ],
+      "title": "European Union law",
+      "outputs": {
+        "closed-book": {
+          "answer": "Enactment",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "proper legal basis",
+          "sources": [
+            "9-20#0",
+            "9-20#1",
+            "9-14#0",
+            "9-11#0",
+            "9-2#1"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "proper legal basis",
+          "sources": [
+            "9-20#0",
+            "9-14#0",
+            "9-0#0",
+            "9-20#1",
+            "9-13#1"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What was used to create a new electromagnetic theory to reconcile the troubles with electromagnetic theory as it used to stand?",
+      "answers": [
+        "quantum mechanics",
+        "the work of leading theoretical physicists"
+      ],
+      "title": "Force",
+      "outputs": {
+        "closed-book": {
+          "answer": "Maxwell's equations",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "quantum mechanics",
+          "sources": [
+            "34-30#0",
+            "34-29#0",
+            "1-1#0",
+            "34-22#1",
+            "34-21#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "quantum mechanics",
+          "sources": [
+            "34-30#0",
+            "34-29#0",
+            "34-22#1",
+            "34-22#0",
+            "34-1#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What city served as Poland's capital in 1313?",
+      "answers": [
+        "Krak\u00f3w"
+      ],
+      "title": "Warsaw",
+      "outputs": {
+        "closed-book": {
+          "answer": "Krak\u00f3w",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Krak\u00f3w",
+          "sources": [
+            "32-2#0",
+            "4-6#1",
+            "32-0#0",
+            "32-11#0",
+            "32-7#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Krak\u00f3w",
+          "sources": [
+            "32-2#0",
+            "32-7#0",
+            "32-0#0",
+            "32-6#0",
+            "32-8#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What force acted on bodies to retard their velocity?",
+      "answers": [
+        "force",
+        "friction",
+        "gravity"
+      ],
+      "title": "Force",
+      "outputs": {
+        "closed-book": {
+          "answer": "Gravity",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "friction",
+          "sources": [
+            "34-38#0",
+            "34-3#0",
+            "34-4#0",
+            "34-17#0",
+            "34-39#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "kinetic friction",
+          "sources": [
+            "34-38#0",
+            "34-3#0",
+            "34-4#0",
+            "34-39#0",
+            "34-17#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "How was the Dutch name for the Rhine originally spelled? ",
+      "answers": [
+        "Rhijn"
+      ],
+      "title": "Rhine",
+      "outputs": {
+        "closed-book": {
+          "answer": "Nederrijn",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "R\u012bnaz",
+          "sources": [
+            "28-1#0",
+            "28-19#0",
+            "28-4#0",
+            "5-1#0",
+            "28-18#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Rijn",
+          "sources": [
+            "28-1#0",
+            "28-0#0",
+            "28-18#0",
+            "28-4#0",
+            "28-19#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "According to the wealth concentration theory, what advantage do the wealthy have in accumulating new wealth?",
+      "answers": [
+        "means to invest",
+        "means to invest in new sources of creating wealth",
+        "the means to invest in new sources of creating wealth or to otherwise leverage the accumulation of wealth"
+      ],
+      "title": "Economic inequality",
+      "outputs": {
+        "closed-book": {
+          "answer": "Access to capital.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "already-wealthy individuals or entities.",
+          "sources": [
+            "22-17#0",
+            "22-1#0",
+            "22-18#0",
+            "22-0#0",
+            "22-25#1"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Over time, wealth condensation can significantly contribute to the persistence of inequality within society.",
+          "sources": [
+            "22-17#0",
+            "22-18#0",
+            "22-25#1",
+            "22-15#0",
+            "22-1#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What was believed to be the cause of devastation to the civilization?",
+      "answers": [
+        "diseases from Europe",
+        "spread of diseases from Europe",
+        "the spread of diseases from Europe"
+      ],
+      "title": "Amazon rainforest",
+      "outputs": {
+        "closed-book": {
+          "answer": "Infectious disease.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "spread of diseases from Europe",
+          "sources": [
+            "10-6#0",
+            "3-15#1",
+            "18-13#1",
+            "1-36#0",
+            "27-17#1"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "spread of diseases from Europe",
+          "sources": [
+            "10-6#0",
+            "0-34#0",
+            "24-40#2",
+            "14-1#1",
+            "10-11#1"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "The Maroons compete in what league division?",
+      "answers": [
+        "NCAA's Division III"
+      ],
+      "title": "University of Chicago",
+      "outputs": {
+        "closed-book": {
+          "answer": "National League",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Division III",
+          "sources": [
+            "23-22#0",
+            "20-23#0",
+            "23-14#0",
+            "2-10#0",
+            "32-44#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Division III",
+          "sources": [
+            "23-22#0",
+            "20-23#0",
+            "23-23#1",
+            "23-23#0",
+            "2-37#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "Where is much of the work of the Scottish Parliament done?",
+      "answers": [
+        "committee",
+        "in committee"
+      ],
+      "title": "Scottish Parliament",
+      "outputs": {
+        "closed-book": {
+          "answer": "Edinburgh",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "in committee",
+          "sources": [
+            "29-18#0",
+            "29-33#1",
+            "29-4#0",
+            "29-2#0",
+            "29-33#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "committee",
+          "sources": [
+            "29-18#0",
+            "29-22#1",
+            "29-5#0",
+            "29-0#0",
+            "29-22#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What did Tymnet connect ",
+      "answers": [
+        "connect host computers (servers)at thousands of large companies, educational institutions, and government agencies",
+        "host computers",
+        "host computers (servers)at thousands of large companies, educational institutions, and government agencies"
+      ],
+      "title": "Packet switching",
+      "outputs": {
+        "closed-book": {
+          "answer": "Time-sharing systems",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "thousands of large companies, educational institutions, and government agencies.",
+          "sources": [
+            "13-15#0",
+            "13-15#1",
+            "11-9#1",
+            "11-15#0",
+            "13-13#1"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "thousands of large companies, educational institutions, and government agencies.",
+          "sources": [
+            "13-15#0",
+            "13-15#1",
+            "13-13#1",
+            "13-16#0",
+            "13-11#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "Who did Alexander I marry?",
+      "answers": [
+        "Sybilla",
+        "Sybilla of Normandy"
+      ],
+      "title": "Normans",
+      "outputs": {
+        "closed-book": {
+          "answer": "Emilia Petrovna Orlova",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Maud of Scotland",
+          "sources": [
+            "7-8#0",
+            "5-6#0",
+            "0-20#0",
+            "34-18#0",
+            "34-19#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Sybilla of Normandy",
+          "sources": [
+            "0-20#0",
+            "0-19#0",
+            "0-14#0",
+            "24-5#0",
+            "5-6#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "At first, what did oxygen and iron combine to form?",
+      "answers": [
+        "banded iron",
+        "banded iron formations"
+      ],
+      "title": "Oxygen",
+      "outputs": {
+        "closed-book": {
+          "answer": "Iron oxide.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "banded iron formations",
+          "sources": [
+            "7-28#0",
+            "7-7#0",
+            "7-36#0",
+            "7-25#0",
+            "7-37#1"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "banded iron formations",
+          "sources": [
+            "7-28#0",
+            "7-11#0",
+            "7-7#0",
+            "7-19#1",
+            "7-16#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What was the objective of Royal Proclamation of 1763?",
+      "answers": [
+        "division and administration",
+        "division and administration of the newly conquered territory",
+        "outlined the division and administration of the newly conquered territory",
+        "the division and administration of the newly conquered territory"
+      ],
+      "title": "French and Indian War",
+      "outputs": {
+        "closed-book": {
+          "answer": "To establish British control over North America.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "reservation of lands west of the Appalachian Mountains",
+          "sources": [
+            "33-44#0",
+            "29-30#0",
+            "26-7#0",
+            "33-3#1",
+            "33-42#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "reservation of lands west of the Appalachian Mountains",
+          "sources": [
+            "33-44#0",
+            "33-42#0",
+            "21-5#0",
+            "33-0#0",
+            "33-6#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "Health problems were lower in places with higher levels of what?",
+      "answers": [
+        "equality"
+      ],
+      "title": "Economic inequality",
+      "outputs": {
+        "closed-book": {
+          "answer": "access to healthcare",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "equality",
+          "sources": [
+            "22-21#0",
+            "22-19#0",
+            "22-31#0",
+            "9-35#0",
+            "22-23#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "equality",
+          "sources": [
+            "22-21#0",
+            "22-19#0",
+            "22-39#1",
+            "22-23#0",
+            "22-31#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What did Joseph Haas say in his email?",
+      "answers": [
+        "\"Wise up or die.\"",
+        "Wise up or die"
+      ],
+      "title": "Civil disobedience",
+      "outputs": {
+        "closed-book": {
+          "answer": "I don't know.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Wise up or die.",
+          "sources": [
+            "17-13#0",
+            "1-41#1",
+            "19-5#1",
+            "9-9#2",
+            "1-37#1"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "\"Wise up or die.\"",
+          "sources": [
+            "17-13#0",
+            "26-15#0",
+            "7-3#0",
+            "33-14#0",
+            "31-31#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "Telnet was sold to ",
+      "answers": [
+        "GTE",
+        "Telenet was incorporated in 1973 and started operations in 1975. It went public in 1979 and was then sold to GTE"
+      ],
+      "title": "Packet switching",
+      "outputs": {
+        "closed-book": {
+          "answer": "Cisco Systems",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "I don't know",
+          "sources": [
+            "0-29#0",
+            "8-21#1",
+            "8-20#0",
+            "9-38#5",
+            "8-11#0"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "GTE",
+          "sources": [
+            "13-14#0",
+            "13-16#0",
+            "13-18#0",
+            "3-5#0",
+            "13-15#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "By what process is singlet oxygen made in the tropophere?",
+      "answers": [
+        "photolysis",
+        "photolysis of ozone",
+        "photolysis of ozone by light of short wavelength"
+      ],
+      "title": "Oxygen",
+      "outputs": {
+        "closed-book": {
+          "answer": "Photochemical production",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "photolysis of ozone by light of short wavelength",
+          "sources": [
+            "7-21#0",
+            "7-25#0",
+            "7-31#0",
+            "7-20#0",
+            "7-27#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "photolysis of ozone by light of short wavelength",
+          "sources": [
+            "7-21#0",
+            "7-25#0",
+            "7-16#0",
+            "7-14#0",
+            "7-26#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "How has this debate been proven?",
+      "answers": [
+        "This debate has proved difficult",
+        "difficult to resolve"
+      ],
+      "title": "Amazon rainforest",
+      "outputs": {
+        "closed-book": {
+          "answer": "Evidence exists.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "I don't know",
+          "sources": [
+            "29-17#0",
+            "23-26#1",
+            "29-27#0",
+            "1-39#0",
+            "10-3#0"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "through the Last Glacial Maximum (LGM) and subsequent deglaciation.",
+          "sources": [
+            "10-3#1",
+            "10-3#0",
+            "1-39#0",
+            "29-17#0",
+            "1-42#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What group of people performed revolutionary civil disobedience toward the Austrian government?",
+      "answers": [
+        "Hungarians",
+        "the Hungarians under Ferenc De\u00e1k"
+      ],
+      "title": "Civil disobedience",
+      "outputs": {
+        "closed-book": {
+          "answer": "Anarchists",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Hungarians under Ferenc De\u00e1k",
+          "sources": [
+            "17-10#1",
+            "17-10#0",
+            "17-13#0",
+            "17-5#0",
+            "17-6#1"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Hungarians under Ferenc De\u00e1k",
+          "sources": [
+            "17-10#1",
+            "17-10#0",
+            "17-0#0",
+            "17-11#0",
+            "17-5#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What was the name of the first Huguenot outpost in South Carolina?",
+      "answers": [
+        "Charlesfort"
+      ],
+      "title": "Huguenot",
+      "outputs": {
+        "closed-book": {
+          "answer": "Fort_difference",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Charlesfort",
+          "sources": [
+            "5-27#0",
+            "5-22#0",
+            "5-6#0",
+            "5-12#0",
+            "5-21#1"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Charlesfort",
+          "sources": [
+            "5-6#0",
+            "5-27#0",
+            "5-22#0",
+            "5-4#0",
+            "5-20#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "How many protestants live in France today?",
+      "answers": [
+        "Approximately one million",
+        "one million"
+      ],
+      "title": "Huguenot",
+      "outputs": {
+        "closed-book": {
+          "answer": "Approximately 60 million.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "one million",
+          "sources": [
+            "5-19#0",
+            "5-34#0",
+            "5-11#0",
+            "5-18#0",
+            "5-31#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "one million",
+          "sources": [
+            "5-11#0",
+            "5-36#0",
+            "5-25#0",
+            "5-19#0",
+            "5-30#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "Where are the Harvard medical, Dental and school of Public Health located?",
+      "answers": [
+        "Longwood Medical and Academic Area"
+      ],
+      "title": "Harvard University",
+      "outputs": {
+        "closed-book": {
+          "answer": "Cambridge, Massachusetts",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Longwood Medical and Academic Area approximately 3.3 miles (5.3 km) southwest of downtown Boston and 3.3 miles (5.3",
+          "sources": [
+            "20-11#0",
+            "20-2#0",
+            "23-8#1",
+            "9-38#2",
+            "19-19#1"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Longwood Medical and Academic Area approximately 3.3 miles (5.3 km) southwest of downtown Boston and 3.3 miles (5.3",
+          "sources": [
+            "20-11#0",
+            "20-2#0",
+            "20-10#0",
+            "20-25#0",
+            "20-0#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "The French and Indian War was the New World aspect of what European conflict?",
+      "answers": [
+        "Seven Years' War"
+      ],
+      "title": "Huguenot",
+      "outputs": {
+        "closed-book": {
+          "answer": "The Seven Years' War",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Seven Years' War",
+          "sources": [
+            "33-0#0",
+            "33-5#0",
+            "33-10#1",
+            "33-4#0",
+            "33-14#1"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "Seven Years' War",
+          "sources": [
+            "33-0#0",
+            "33-5#0",
+            "33-3#0",
+            "33-39#0",
+            "5-17#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What are some existing facilities?",
+      "answers": [
+        "electrical, water, sewage, phone, and cable",
+        "electrical, water, sewage, phone, and cable facilities"
+      ],
+      "title": "Construction",
+      "outputs": {
+        "closed-book": {
+          "answer": "Buildings, parks, hospitals.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "electricity, water, sewage, phone, cable",
+          "sources": [
+            "18-18#0",
+            "5-41#1",
+            "19-4#0",
+            "21-13#1",
+            "32-36#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "utility lines, buildings, centers, hospitals, institutes, recreational facilities",
+          "sources": [
+            "18-18#0",
+            "23-11#0",
+            "32-37#0",
+            "20-10#1",
+            "20-25#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "Which reason is given sometimes to plead not guilty involving these matters?",
+      "answers": [
+        "Guilt implies wrong-doing",
+        "I may have violated some specific laws, but I am guilty of doing no wrong",
+        "guilty of doing no wrong"
+      ],
+      "title": "Civil disobedience",
+      "outputs": {
+        "closed-book": {
+          "answer": "Lack of evidence supporting guilt.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Guilt implies wrong-doing.",
+          "sources": [
+            "17-17#1",
+            "17-20#0",
+            "17-18#0",
+            "17-17#0",
+            "17-18#1"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Guilt implies wrong-doing.",
+          "sources": [
+            "17-17#1",
+            "17-22#0",
+            "17-17#0",
+            "17-20#0",
+            "17-18#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "The idea that Islam can be apolitical isn't able to be embraced by whom?",
+      "answers": [
+        "Islamism",
+        "Scholars and observers",
+        "its supporters"
+      ],
+      "title": "Islamism",
+      "outputs": {
+        "closed-book": {
+          "answer": "All Muslims",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "scholars and observers",
+          "sources": [
+            "30-3#0",
+            "30-4#0",
+            "1-8#0",
+            "31-5#0",
+            "30-7#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "scholars and observers",
+          "sources": [
+            "30-3#0",
+            "30-4#0",
+            "30-12#0",
+            "30-2#1",
+            "30-2#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What is the hottest temperature record for Fresno?",
+      "answers": [
+        "115 \u00b0F",
+        "115 \u00b0F (46.1 \u00b0C)"
+      ],
+      "title": "Fresno, California",
+      "outputs": {
+        "closed-book": {
+          "answer": "73 degrees Fahrenheit",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "115 \u00b0F (46.1 \u00b0C)",
+          "sources": [
+            "12-20#0",
+            "12-19#2",
+            "12-19#1",
+            "12-2#0",
+            "12-5#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "115 \u00b0F (46.1 \u00b0C)",
+          "sources": [
+            "12-20#0",
+            "12-19#1",
+            "12-0#0",
+            "2-16#0",
+            "4-13#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "How many counties initially made up the definition of southern California?",
+      "answers": [
+        "seven"
+      ],
+      "title": "Southern California",
+      "outputs": {
+        "closed-book": {
+          "answer": "8",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "10",
+          "sources": [
+            "2-9#0",
+            "2-0#0",
+            "2-13#0",
+            "2-11#0",
+            "2-13#1"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "seven",
+          "sources": [
+            "2-0#0",
+            "2-12#0",
+            "2-9#0",
+            "2-1#0",
+            "2-13#1"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "Which tribes did Genghis Khan unite?",
+      "answers": [
+        "Mongol and Turkic tribes",
+        "the Mongol and Turkic tribes"
+      ],
+      "title": "Yuan dynasty",
+      "outputs": {
+        "closed-book": {
+          "answer": "The Mongol tribes.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Mongol and Turkic tribes",
+          "sources": [
+            "24-3#0",
+            "24-1#0",
+            "24-26#1",
+            "24-41#1",
+            "31-12#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Mongol and Turkic tribes",
+          "sources": [
+            "24-3#0",
+            "24-41#1",
+            "24-6#1",
+            "24-14#1",
+            "24-0#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What is a twin prime?",
+      "answers": [
+        "pairs of primes with difference 2"
+      ],
+      "title": "Prime number",
+      "outputs": {
+        "closed-book": {
+          "answer": "A twin prime is a pair of primes that differ by 2.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "pairs of primes with difference 2",
+          "sources": [
+            "27-19#0",
+            "27-3#0",
+            "27-24#1",
+            "27-12#0",
+            "27-24#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "pairs of primes with difference 2",
+          "sources": [
+            "27-3#0",
+            "27-19#0",
+            "27-0#0",
+            "27-24#0",
+            "27-12#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What percentage of electricity was made by steam turbine in the 1990s?",
+      "answers": [
+        "90",
+        "90%"
+      ],
+      "title": "Steam engine",
+      "outputs": {
+        "closed-book": {
+          "answer": "85%",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "90%",
+          "sources": [
+            "6-22#0",
+            "6-44#0",
+            "6-34#0",
+            "6-43#0",
+            "6-18#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "90%",
+          "sources": [
+            "6-22#0",
+            "6-23#0",
+            "6-10#0",
+            "6-25#0",
+            "6-10#1"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "Who lead the school back to leading research institution in 2oth century?",
+      "answers": [
+        "James Bryant Conant"
+      ],
+      "title": "Harvard University",
+      "outputs": {
+        "closed-book": {
+          "answer": "Rice University's founder, Dr. Robert B. Norris, led the school back to being a leading research institution in the 20th century.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "University of Chicago",
+          "sources": [
+            "23-0#0",
+            "32-34#0",
+            "22-32#0",
+            "23-31#0",
+            "23-1#0"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "James Bryant Conant",
+          "sources": [
+            "20-0#1",
+            "20-8#0",
+            "23-2#0",
+            "23-31#0",
+            "23-1#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What is the Victoria state bird?",
+      "answers": [
+        "helmeted honeyeater",
+        "the helmeted honeyeater"
+      ],
+      "title": "Victoria (Australia)",
+      "outputs": {
+        "closed-book": {
+          "answer": "The Victorian state bird is the eastern trill.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "helmeted honeyeater",
+          "sources": [
+            "4-12#1",
+            "4-15#0",
+            "4-5#0",
+            "4-8#0",
+            "4-13#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "helmeted honeyeater",
+          "sources": [
+            "4-5#0",
+            "4-18#0",
+            "4-12#0",
+            "4-0#0",
+            "4-12#1"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "A small fraction of the cold water flow from Lake Constance goes to what other lake?",
+      "answers": [
+        "Lake \u00dcberlingen"
+      ],
+      "title": "Rhine",
+      "outputs": {
+        "closed-book": {
+          "answer": "Austria's Wolfgangsee",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Lake \u00dcberlingen",
+          "sources": [
+            "28-7#0",
+            "28-6#0",
+            "28-8#0",
+            "6-29#1",
+            "28-5#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Lake \u00dcberlingen",
+          "sources": [
+            "28-7#0",
+            "28-6#0",
+            "28-8#0",
+            "28-19#0",
+            "28-4#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "When was the great plague of London?",
+      "answers": [
+        "1665"
+      ],
+      "title": "Black Death",
+      "outputs": {
+        "closed-book": {
+          "answer": "1665",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "1665",
+          "sources": [
+            "14-20#1",
+            "14-19#0",
+            "14-20#0",
+            "14-8#0",
+            "14-21#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "1665",
+          "sources": [
+            "14-19#0",
+            "14-20#0",
+            "14-20#1",
+            "14-18#0",
+            "14-8#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "Colonialism often means a country doing what?",
+      "answers": [
+        "a conquest over an area",
+        "country taking physical control of another",
+        "dominating areas",
+        "taking physical control of another",
+        "the process of a country taking physical control of another"
+      ],
+      "title": "Imperialism",
+      "outputs": {
+        "closed-book": {
+          "answer": "exploiting another region",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "taking physical control of another",
+          "sources": [
+            "31-5#0",
+            "31-4#0",
+            "31-36#1",
+            "31-4#1",
+            "22-42#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "taking physical control of another",
+          "sources": [
+            "31-5#1",
+            "31-5#0",
+            "31-4#0",
+            "31-1#0",
+            "31-9#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "Who was the leader of the Islamist regime in Sudan?",
+      "answers": [
+        "Hassan al-Turabi"
+      ],
+      "title": "Islamism",
+      "outputs": {
+        "closed-book": {
+          "answer": "Al-Bashir",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Hassan al-Turabi",
+          "sources": [
+            "30-27#0",
+            "30-28#0",
+            "30-32#0",
+            "30-20#0",
+            "30-2#1"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Hassan al-Turabi",
+          "sources": [
+            "30-27#0",
+            "30-32#0",
+            "30-28#0",
+            "30-32#1",
+            "30-6#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What region does use the term 'private schools' to refer to universities?",
+      "answers": [
+        "North America"
+      ],
+      "title": "Private school",
+      "outputs": {
+        "closed-book": {
+          "answer": "I don't know.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "North America",
+          "sources": [
+            "19-1#0",
+            "19-3#0",
+            "19-19#0",
+            "19-10#1",
+            "19-17#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Southern California",
+          "sources": [
+            "19-1#0",
+            "2-34#0",
+            "19-9#0",
+            "19-4#0",
+            "19-13#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "Where is the Rhine Bridge?",
+      "answers": [
+        "Arnhem"
+      ],
+      "title": "Rhine",
+      "outputs": {
+        "closed-book": {
+          "answer": "In Germany.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Arnhem",
+          "sources": [
+            "28-42#0",
+            "28-42#1",
+            "28-15#0",
+            "28-9#0",
+            "28-2#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Arnhem",
+          "sources": [
+            "28-0#0",
+            "28-42#0",
+            "28-9#0",
+            "28-42#1",
+            "28-15#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "Which TFEU article defines the ordinary legislative procedure that applies for majority of EU acts?",
+      "answers": [
+        "TFEU article 294"
+      ],
+      "title": "European Union law",
+      "outputs": {
+        "closed-book": {
+          "answer": "TFEU Article 291(3)",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Article 294",
+          "sources": [
+            "9-9#0",
+            "9-2#0",
+            "9-9#1",
+            "9-8#1",
+            "9-6#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Article 294",
+          "sources": [
+            "9-9#0",
+            "9-9#1",
+            "9-2#0",
+            "9-8#1",
+            "9-6#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What is the magnitude of force divided by when external force is added?",
+      "answers": [
+        "mass of the system",
+        "the mass of the system"
+      ],
+      "title": "Force",
+      "outputs": {
+        "closed-book": {
+          "answer": "Work done.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "external force",
+          "sources": [
+            "34-9#0",
+            "34-13#0",
+            "34-12#0",
+            "34-34#0",
+            "34-8#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "mass of the system",
+          "sources": [
+            "34-9#0",
+            "34-12#0",
+            "34-13#0",
+            "34-11#1",
+            "34-34#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What was the target percentage of households BSkyB wanted to reach?",
+      "answers": [
+        "2.4m customers",
+        "36%",
+        "36% of households"
+      ],
+      "title": "Sky (United Kingdom)",
+      "outputs": {
+        "closed-book": {
+          "answer": "21%",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "36%",
+          "sources": [
+            "3-19#0",
+            "3-7#1",
+            "25-8#0",
+            "21-12#0",
+            "12-22#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "36%",
+          "sources": [
+            "3-19#0",
+            "3-7#1",
+            "3-0#0",
+            "3-12#0",
+            "3-8#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What is the high end of the temperature range in winter?",
+      "answers": [
+        "70"
+      ],
+      "title": "Southern California",
+      "outputs": {
+        "closed-book": {
+          "answer": "32\u00b0F to 50\u00b0F",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "10 \u00b0C",
+          "sources": [
+            "26-17#0",
+            "4-13#0",
+            "15-18#1",
+            "21-17#0",
+            "14-19#0"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "104 \u00b0F (40 \u00b0C)",
+          "sources": [
+            "21-17#0",
+            "4-13#0",
+            "4-9#0",
+            "12-19#0",
+            "26-17#0"
+          ],
+          "gold_retrieved": false
+        }
+      }
+    },
+    {
+      "question": "What garden was formally only for royalty?",
+      "answers": [
+        "Saxon Garden",
+        "The Saxon Garden"
+      ],
+      "title": "Warsaw",
+      "outputs": {
+        "closed-book": {
+          "answer": "Kings' Garden",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "The Saxon Garden",
+          "sources": [
+            "32-21#0",
+            "32-22#0",
+            "32-22#1",
+            "32-35#0",
+            "32-21#2"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Saxon Garden",
+          "sources": [
+            "32-21#0",
+            "5-41#0",
+            "32-22#1",
+            "32-21#1",
+            "32-21#2"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What amount of the worlds carbon is stored in the Amazon forest?",
+      "answers": [
+        "10%",
+        "10% of the carbon stores"
+      ],
+      "title": "Amazon rainforest",
+      "outputs": {
+        "closed-book": {
+          "answer": "39%",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "1.1 \u00d7 10^11 metric tonnes of carbon",
+          "sources": [
+            "10-18#0",
+            "10-14#0",
+            "10-7#0",
+            "10-6#1",
+            "10-11#1"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "1.1 \u00d7 10^11 metric tonnes of carbon",
+          "sources": [
+            "10-14#0",
+            "10-20#0",
+            "10-0#0",
+            "10-18#0",
+            "10-9#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "Who challenged the plague theory first?",
+      "answers": [
+        "British bacteriologist J. F. D. Shrewsbury",
+        "J. F. D. Shrewsbury"
+      ],
+      "title": "Black Death",
+      "outputs": {
+        "closed-book": {
+          "answer": "Antonie van Leeuwenhoek",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "J. F. D. Shrewsbury",
+          "sources": [
+            "14-13#0",
+            "14-6#0",
+            "14-15#0",
+            "14-21#0",
+            "14-2#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "J. F. D. Shrewsbury",
+          "sources": [
+            "14-13#0",
+            "14-6#0",
+            "14-7#0",
+            "14-2#0",
+            "14-8#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What entity owns V/Line?",
+      "answers": [
+        "Victorian Government",
+        "the Victorian Government"
+      ],
+      "title": "Victoria (Australia)",
+      "outputs": {
+        "closed-book": {
+          "answer": "V/Line is owned by Keppel Land Limited.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Victorian Government",
+          "sources": [
+            "28-15#1",
+            "4-14#0",
+            "2-6#0",
+            "25-19#1",
+            "31-31#1"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Victorian Government",
+          "sources": [
+            "4-14#0",
+            "13-22#0",
+            "3-8#0",
+            "3-4#0",
+            "2-6#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "Where do ctenophora live?",
+      "answers": [
+        "marine waters",
+        "marine waters worldwide"
+      ],
+      "title": "Ctenophora",
+      "outputs": {
+        "closed-book": {
+          "answer": "In the ocean.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "marine waters worldwide",
+          "sources": [
+            "11-2#1",
+            "11-23#0",
+            "11-20#0",
+            "11-0#0",
+            "11-22#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "marine waters worldwide",
+          "sources": [
+            "11-0#0",
+            "11-1#0",
+            "11-27#1",
+            "11-7#0",
+            "11-8#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "Which central European country had a Calvinist ruler?",
+      "answers": [
+        "Great Elector Frederick William",
+        "Prussia"
+      ],
+      "title": "Huguenot",
+      "outputs": {
+        "closed-book": {
+          "answer": "Czech Republic",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Denmark",
+          "sources": [
+            "5-7#0",
+            "5-25#0",
+            "9-20#1",
+            "32-34#0",
+            "9-7#1"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Prussia",
+          "sources": [
+            "5-7#0",
+            "5-25#0",
+            "31-26#1",
+            "5-1#0",
+            "5-29#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "How much more land does the school own in Allston than Cambridge?",
+      "answers": [
+        "approximately fifty percent",
+        "fifty percent",
+        "fifty percent more"
+      ],
+      "title": "Harvard University",
+      "outputs": {
+        "closed-book": {
+          "answer": "20%",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "fifty percent",
+          "sources": [
+            "20-12#0",
+            "20-11#0",
+            "20-2#0",
+            "19-9#0",
+            "19-15#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "fifty percent",
+          "sources": [
+            "20-12#0",
+            "20-11#0",
+            "20-2#0",
+            "20-14#1",
+            "19-14#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What was Tymnet",
+      "answers": [
+        "an international data communications network",
+        "an international data communications network headquartered in San Jose, CA",
+        "international data communications network"
+      ],
+      "title": "Packet switching",
+      "outputs": {
+        "closed-book": {
+          "answer": "A computer network system used in the 1970s and early 1980s.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "an international data communications network",
+          "sources": [
+            "13-15#1",
+            "13-15#0",
+            "13-13#1",
+            "13-16#0",
+            "34-18#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "an international data communications network",
+          "sources": [
+            "13-15#0",
+            "13-15#1",
+            "13-16#0",
+            "13-19#0",
+            "13-11#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What alumni wrote \"The Closing of the American Mind\"?",
+      "answers": [
+        "Allan Bloom"
+      ],
+      "title": "University of Chicago",
+      "outputs": {
+        "closed-book": {
+          "answer": "Friedman",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Allan Bloom",
+          "sources": [
+            "23-29#0",
+            "23-2#0",
+            "23-33#0",
+            "21-5#1",
+            "23-28#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Allan Bloom",
+          "sources": [
+            "23-29#0",
+            "23-33#0",
+            "23-27#0",
+            "23-31#0",
+            "23-28#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What advancements besides military technology did Europe achieve?",
+      "answers": [
+        "communication"
+      ],
+      "title": "Imperialism",
+      "outputs": {
+        "closed-book": {
+          "answer": "Scientific discoveries, arts, literature.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "deadly explosives",
+          "sources": [
+            "31-17#0",
+            "32-34#0",
+            "3-19#0",
+            "9-30#4",
+            "8-17#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "chemicals",
+          "sources": [
+            "31-17#0",
+            "31-16#0",
+            "32-34#0",
+            "24-25#1",
+            "0-1#1"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "How are erg\u00e4nzungsschulen funded?",
+      "answers": [
+        "tuition",
+        "tuition fees"
+      ],
+      "title": "Private school",
+      "outputs": {
+        "closed-book": {
+          "answer": "Erg\u00e4nzungsschulen are typically funded by local governments or educational authorities.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "charging their students tuition fees",
+          "sources": [
+            "19-8#0",
+            "24-38#1",
+            "19-13#0",
+            "4-10#0",
+            "23-3#1"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Most of these schools are vocational schools. However, these vocational schools are not part of the German dual education system. Erg\u00e4nzungsschulen have the freedom",
+          "sources": [
+            "19-8#0",
+            "19-7#1",
+            "19-7#0",
+            "19-23#0",
+            "23-24#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "To what pathogen that causes gas gangrene is oxygen poisonous?",
+      "answers": [
+        "anaerobic bacteria"
+      ],
+      "title": "Oxygen",
+      "outputs": {
+        "closed-book": {
+          "answer": "Clostridium tetani",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "anaerobic bacteria",
+          "sources": [
+            "7-33#0",
+            "7-41#0",
+            "7-37#0",
+            "7-30#0",
+            "7-18#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "anaerobic bacteria",
+          "sources": [
+            "7-33#0",
+            "7-42#0",
+            "7-25#0",
+            "7-5#0",
+            "7-0#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What South African law recognized two types of schools?",
+      "answers": [
+        "South African Schools Act"
+      ],
+      "title": "Private school",
+      "outputs": {
+        "closed-book": {
+          "answer": "Apartheid-era Bantu education system.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "South African Schools Act of 1996",
+          "sources": [
+            "19-18#0",
+            "19-22#0",
+            "20-15#0",
+            "19-7#0",
+            "19-19#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "South African Schools Act of 1996",
+          "sources": [
+            "19-18#0",
+            "19-19#0",
+            "19-22#0",
+            "19-7#0",
+            "19-13#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "The presence of who is highly likely even in small projects?",
+      "answers": [
+        "mortgage banker",
+        "the mortgage banker"
+      ],
+      "title": "Construction",
+      "outputs": {
+        "closed-book": {
+          "answer": "Humans.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "mortgage banker",
+          "sources": [
+            "18-12#0",
+            "16-4#0",
+            "18-5#0",
+            "11-14#2",
+            "1-41#1"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "mortgage banker",
+          "sources": [
+            "18-12#0",
+            "18-9#0",
+            "18-5#0",
+            "18-1#0",
+            "18-11#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "How many square kilometers of rainforest is covered in the basin?",
+      "answers": [
+        "5,500,000",
+        "5,500,000 square kilometres (2,100,000 sq mi) are covered by the rainforest."
+      ],
+      "title": "Amazon rainforest",
+      "outputs": {
+        "closed-book": {
+          "answer": "I don't know.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "5,500,000",
+          "sources": [
+            "10-0#0",
+            "10-15#0",
+            "10-3#0",
+            "10-9#0",
+            "10-2#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "7,000,000",
+          "sources": [
+            "10-0#0",
+            "10-20#0",
+            "10-9#0",
+            "10-12#0",
+            "10-13#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What suffered considerably for Warsaw when it had an Eastern Bloc economy?",
+      "answers": [
+        "infrastructure"
+      ],
+      "title": "Warsaw",
+      "outputs": {
+        "closed-book": {
+          "answer": "Warsaw suffered economically under an Eastern Bloc system.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "infrastructure",
+          "sources": [
+            "32-36#0",
+            "32-16#0",
+            "32-11#0",
+            "32-1#0",
+            "32-2#2"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "infrastructure",
+          "sources": [
+            "32-36#0",
+            "32-11#0",
+            "32-2#2",
+            "32-1#0",
+            "32-16#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What was the very first television station to broadcast in Fresno?",
+      "answers": [
+        "KMJ-TV"
+      ],
+      "title": "Fresno, California",
+      "outputs": {
+        "closed-book": {
+          "answer": "KFTV",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "KMJ-TV",
+          "sources": [
+            "12-24#0",
+            "12-1#0",
+            "12-4#0",
+            "12-27#0",
+            "3-11#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "KMJ-TV",
+          "sources": [
+            "12-24#0",
+            "12-4#0",
+            "12-1#0",
+            "12-0#0",
+            "12-27#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What law connects relative velocities with inertia?",
+      "answers": [
+        "First Law",
+        "Newton's First",
+        "Newton's First Law",
+        "first law"
+      ],
+      "title": "Force",
+      "outputs": {
+        "closed-book": {
+          "answer": "Inertial reference frame",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Newton's First Law",
+          "sources": [
+            "34-4#1",
+            "34-4#0",
+            "34-38#0",
+            "34-6#0",
+            "34-7#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Newton's First Law",
+          "sources": [
+            "34-4#1",
+            "34-4#0",
+            "34-38#0",
+            "34-7#0",
+            "34-6#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "How did Celeron handle business on trip?",
+      "answers": [
+        "British merchants or fur-traders, C\u00e9loron informed them of the French claims on the territory and told them to leave.",
+        "Whenever he encountered British merchants or fur-traders, C\u00e9loron informed them of the French claims on the territory and told them to leave",
+        "Whenever he encountered British merchants or fur-traders, C\u00e9loron informed them of the French claims on the territory and told them to leave.",
+        "buried lead plates",
+        "told them to leave"
+      ],
+      "title": "French and Indian War",
+      "outputs": {
+        "closed-book": {
+          "answer": "I don't know.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "I don't know",
+          "sources": [
+            "2-29#0",
+            "2-28#0",
+            "2-27#0",
+            "6-5#1",
+            "2-26#0"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "I don't know",
+          "sources": [
+            "33-13#0",
+            "33-12#0",
+            "6-5#1",
+            "33-14#0",
+            "24-25#1"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What was the capital of the Ottoman empire?",
+      "answers": [
+        "Istanbul"
+      ],
+      "title": "Imperialism",
+      "outputs": {
+        "closed-book": {
+          "answer": "Istanbul",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Istanbul",
+          "sources": [
+            "31-38#0",
+            "31-37#0",
+            "31-12#0",
+            "32-2#0",
+            "31-15#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Istanbul",
+          "sources": [
+            "31-38#0",
+            "31-37#0",
+            "32-2#0",
+            "32-7#0",
+            "31-12#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What city in Victoria is called the sporting capital of Australia?",
+      "answers": [
+        "Melbourne"
+      ],
+      "title": "Victoria (Australia)",
+      "outputs": {
+        "closed-book": {
+          "answer": "Melbourne",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Melbourne",
+          "sources": [
+            "4-0#0",
+            "4-5#0",
+            "4-6#1",
+            "4-15#0",
+            "4-16#1"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Melbourne",
+          "sources": [
+            "4-0#0",
+            "4-5#0",
+            "4-6#1",
+            "4-24#0",
+            "4-0#1"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What did Maududi believe Muslim society could not be Islamic in the absence of?",
+      "answers": [
+        "Sharia"
+      ],
+      "title": "Islamism",
+      "outputs": {
+        "closed-book": {
+          "answer": "Quran",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Sharia",
+          "sources": [
+            "30-12#0",
+            "30-13#0",
+            "30-11#0",
+            "30-3#0",
+            "30-10#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Sharia",
+          "sources": [
+            "30-12#0",
+            "30-13#0",
+            "30-11#0",
+            "30-4#0",
+            "30-3#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What grew on a global scale as a result of imperialism?",
+      "answers": [
+        "economy",
+        "the world's economy",
+        "world's economy"
+      ],
+      "title": "Imperialism",
+      "outputs": {
+        "closed-book": {
+          "answer": "Cultures and languages.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Economic inequality",
+          "sources": [
+            "31-15#1",
+            "31-15#0",
+            "22-13#0",
+            "26-11#0",
+            "31-3#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "The world's economy grew significantly and became much more interconnected.",
+          "sources": [
+            "31-15#1",
+            "31-15#0",
+            "31-0#0",
+            "31-3#1",
+            "31-3#2"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "Why did OPEC raise the price of oil to $5.11?",
+      "answers": [
+        "American aid to Israel",
+        "In response to American aid to Israel"
+      ],
+      "title": "1973 oil crisis",
+      "outputs": {
+        "closed-book": {
+          "answer": "To increase revenue for member countries.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "In response to American aid to Israel.",
+          "sources": [
+            "8-5#0",
+            "8-3#0",
+            "8-2#1",
+            "8-23#0",
+            "8-0#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "In response to American aid to Israel.",
+          "sources": [
+            "8-5#0",
+            "8-3#0",
+            "8-2#1",
+            "8-0#0",
+            "8-23#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "If q=9 and a=1,2,4,5,7, or 8, how many primes would be in a progression?",
+      "answers": [
+        "infinite",
+        "infinitely many",
+        "infinitely many prime numbers"
+      ],
+      "title": "Prime number",
+      "outputs": {
+        "closed-book": {
+          "answer": "0",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "0",
+          "sources": [
+            "27-15#0",
+            "12-21#0",
+            "21-20#0",
+            "12-23#0",
+            "27-4#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "infinitely many",
+          "sources": [
+            "27-15#0",
+            "27-4#0",
+            "27-21#0",
+            "27-9#1",
+            "27-9#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What does the bathocyroe and ocyropsis do to escape danger?",
+      "answers": [
+        "by clapping their lobes",
+        "clapping their lobes"
+      ],
+      "title": "Ctenophora",
+      "outputs": {
+        "closed-book": {
+          "answer": "They fly away.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "clapping their lobes",
+          "sources": [
+            "11-17#0",
+            "11-10#1",
+            "32-9#1",
+            "17-23#1",
+            "26-21#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "clapping their lobes",
+          "sources": [
+            "11-17#0",
+            "11-14#1",
+            "11-23#0",
+            "11-10#1",
+            "11-14#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What does  oxygen therapy promote the body to take up?",
+      "answers": [
+        "gaseous oxygen",
+        "gaseous oxygen.",
+        "oxygen"
+      ],
+      "title": "Oxygen",
+      "outputs": {
+        "closed-book": {
+          "answer": "Oxygen.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "gaseous oxygen",
+          "sources": [
+            "7-34#0",
+            "7-11#1",
+            "7-5#0",
+            "9-6#0",
+            "16-11#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "gaseous oxygen",
+          "sources": [
+            "7-34#0",
+            "7-5#0",
+            "7-32#0",
+            "7-25#0",
+            "7-1#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "Where did Korea border Kublai's territory?",
+      "answers": [
+        "northeast",
+        "the northeast"
+      ],
+      "title": "Yuan dynasty",
+      "outputs": {
+        "closed-book": {
+          "answer": "Yalu River",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Korea bordered Kublai's territory along the northeastern border.",
+          "sources": [
+            "24-7#0",
+            "24-0#0",
+            "2-3#0",
+            "24-11#1",
+            "28-39#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Wonjong",
+          "sources": [
+            "24-7#0",
+            "24-0#0",
+            "24-12#0",
+            "24-3#1",
+            "24-9#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "Along what geographic feature are nine residential houses located?",
+      "answers": [
+        "Charles River"
+      ],
+      "title": "Harvard University",
+      "outputs": {
+        "closed-book": {
+          "answer": "A street.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Harvard Yard",
+          "sources": [
+            "20-10#0",
+            "18-6#0",
+            "16-6#0",
+            "12-12#0",
+            "20-10#1"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Charles River",
+          "sources": [
+            "20-10#0",
+            "12-12#0",
+            "20-10#1",
+            "12-16#0",
+            "2-0#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "Packet Switching contrast with what other principal ",
+      "answers": [
+        "circuit switching"
+      ],
+      "title": "Packet switching",
+      "outputs": {
+        "closed-book": {
+          "answer": "\u7535\u8def\u4ea4\u6362",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "circuit switching",
+          "sources": [
+            "13-1#0",
+            "13-0#1",
+            "13-6#1",
+            "13-15#1",
+            "13-10#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "circuit switching",
+          "sources": [
+            "13-1#0",
+            "13-0#0",
+            "13-2#0",
+            "13-10#0",
+            "13-4#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What did France offer that was rare by imperial standards?",
+      "answers": [
+        "Full citizenship rights",
+        "assimilation"
+      ],
+      "title": "Imperialism",
+      "outputs": {
+        "closed-book": {
+          "answer": "Indulgences",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "full citizenship rights",
+          "sources": [
+            "19-7#0",
+            "31-32#1",
+            "31-24#0",
+            "22-4#1",
+            "16-25#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "full citizenship rights",
+          "sources": [
+            "31-24#0",
+            "31-32#1",
+            "31-23#0",
+            "28-40#0",
+            "33-42#1"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "How many men did Duquesne send to relieve  Saint-Pierre ?",
+      "answers": [
+        "40",
+        "40 men",
+        "Contrec\u0153ur led 500 men south from Fort Venango on April 5, 1754",
+        "additional French forces"
+      ],
+      "title": "French and Indian War",
+      "outputs": {
+        "closed-book": {
+          "answer": "300",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "500",
+          "sources": [
+            "33-22#0",
+            "33-21#0",
+            "33-4#0",
+            "5-40#0",
+            "33-42#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "500",
+          "sources": [
+            "33-22#0",
+            "33-17#0",
+            "33-26#0",
+            "33-21#0",
+            "33-23#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "Which of the tributaries in Germany contributes most? ",
+      "answers": [
+        "Moselle",
+        "Neckar"
+      ],
+      "title": "Rhine",
+      "outputs": {
+        "closed-book": {
+          "answer": "Elbe River",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Neckar",
+          "sources": [
+            "28-11#0",
+            "28-19#0",
+            "28-27#1",
+            "28-13#1",
+            "28-9#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Neckar",
+          "sources": [
+            "28-11#0",
+            "28-19#0",
+            "28-13#1",
+            "28-9#0",
+            "28-13#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "Which book discussed the theory about low populations in the Amazon rainforest?",
+      "answers": [
+        "Amazonia: Man and Culture in a Counterfeit Paradise"
+      ],
+      "title": "Amazon rainforest",
+      "outputs": {
+        "closed-book": {
+          "answer": "Silent Spring",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Amazonia: Man and Culture in a Counterfeit Paradise",
+          "sources": [
+            "10-5#0",
+            "10-3#0",
+            "10-15#0",
+            "10-6#1",
+            "10-0#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Amazonia: Man and Culture in a Counterfeit Paradise",
+          "sources": [
+            "10-5#0",
+            "10-0#0",
+            "10-3#0",
+            "10-7#0",
+            "10-6#1"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "Who was given land by British goovernment for development of Ohio Country?",
+      "answers": [
+        "Ohio Company",
+        "Ohio Company of Virginia"
+      ],
+      "title": "French and Indian War",
+      "outputs": {
+        "closed-book": {
+          "answer": "Lafayette",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Ohio Company of Virginia",
+          "sources": [
+            "33-15#0",
+            "33-10#1",
+            "33-10#0",
+            "33-13#0",
+            "33-21#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "French and Indian War: In 1749 the British government gave land to the Ohio Company of Virginia for the purpose of developing trade and settlements in the",
+          "sources": [
+            "33-15#0",
+            "33-45#0",
+            "33-10#1",
+            "33-13#0",
+            "33-18#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What symbol was employed until early in the 20th century?",
+      "answers": [
+        "The show globe",
+        "show globe"
+      ],
+      "title": "Pharmacy",
+      "outputs": {
+        "closed-book": {
+          "answer": "The ampersand (&).",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "mortar and pestle",
+          "sources": [
+            "6-9#0",
+            "6-25#0",
+            "34-0#1",
+            "16-25#0",
+            "27-5#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "mortar and pestle",
+          "sources": [
+            "16-25#0",
+            "34-0#1",
+            "6-25#0",
+            "6-9#0",
+            "15-8#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What is the other NHL team aside from the Anaheim Ducks to reside in Southern California?",
+      "answers": [
+        "Los Angeles Kings"
+      ],
+      "title": "Southern California",
+      "outputs": {
+        "closed-book": {
+          "answer": "Los Angeles Kings",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "LA Kings",
+          "sources": [
+            "2-35#0",
+            "2-36#0",
+            "2-24#0",
+            "2-17#0",
+            "2-9#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Los Angeles Kings",
+          "sources": [
+            "2-35#0",
+            "2-37#0",
+            "2-7#0",
+            "2-33#0",
+            "2-4#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "The Peruvian Amazon indigienous people are one group struggling in the Amazon, what is another group?",
+      "answers": [
+        "Urarina"
+      ],
+      "title": "Amazon rainforest",
+      "outputs": {
+        "closed-book": {
+          "answer": "The Yanomami indigenous people.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Uraranica",
+          "sources": [
+            "10-16#0",
+            "31-1#0",
+            "10-18#0",
+            "10-20#0",
+            "10-15#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Urarina",
+          "sources": [
+            "10-16#0",
+            "10-0#0",
+            "10-0#1",
+            "10-17#0",
+            "10-7#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "Though unkown, what are the most commonly ascribed attributes of L in relation to P",
+      "answers": [
+        "contained in P or equal to P.",
+        "strictly contained in P or equal to P"
+      ],
+      "title": "Computational complexity theory",
+      "outputs": {
+        "closed-book": {
+          "answer": "L stands for love.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "strictly contained in P",
+          "sources": [
+            "1-28#0",
+            "1-40#0",
+            "9-23#1",
+            "27-11#0",
+            "27-10#1"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "strictly contained in P",
+          "sources": [
+            "1-40#0",
+            "1-28#0",
+            "1-34#0",
+            "1-33#0",
+            "27-21#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What do clinical pharmacists often participate in?",
+      "answers": [
+        "interdisciplinary approach",
+        "patient care rounds drug product selection"
+      ],
+      "title": "Pharmacy",
+      "outputs": {
+        "closed-book": {
+          "answer": "Prescribing medications.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "patient care rounds",
+          "sources": [
+            "16-10#0",
+            "16-8#0",
+            "16-23#0",
+            "16-24#1",
+            "16-18#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "patient care rounds",
+          "sources": [
+            "16-10#0",
+            "16-11#0",
+            "16-8#0",
+            "16-18#0",
+            "16-23#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "How many Americans are richer than more than half of all citizens?",
+      "answers": [
+        "400"
+      ],
+      "title": "Economic inequality",
+      "outputs": {
+        "closed-book": {
+          "answer": "1%",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "400",
+          "sources": [
+            "22-1#0",
+            "9-15#1",
+            "22-0#1",
+            "22-25#1",
+            "9-15#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "400",
+          "sources": [
+            "22-1#0",
+            "22-0#1",
+            "22-0#2",
+            "22-0#0",
+            "22-9#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What is another name for the Yosemite Freeway?",
+      "answers": [
+        "State Route 41"
+      ],
+      "title": "Fresno, California",
+      "outputs": {
+        "closed-book": {
+          "answer": "Tuolumne Meadows Highway",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Eisenhower Freeway",
+          "sources": [
+            "12-25#0",
+            "12-14#0",
+            "13-15#1",
+            "0-18#1",
+            "14-5#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Eisenhower Freeway",
+          "sources": [
+            "12-25#0",
+            "12-14#0",
+            "12-15#0",
+            "12-26#0",
+            "12-6#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What do some encrypted broadcasts require to view?",
+      "answers": [
+        "a monthly subscription",
+        "monthly subscription"
+      ],
+      "title": "Sky (United Kingdom)",
+      "outputs": {
+        "closed-book": {
+          "answer": "Encryption keys or decryption codes.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "VideoGuard UK equipped receiver",
+          "sources": [
+            "3-14#0",
+            "9-14#3",
+            "9-29#2",
+            "9-13#2",
+            "3-7#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "a VideoGuard UK equipped receiver",
+          "sources": [
+            "3-14#0",
+            "3-7#0",
+            "3-16#0",
+            "3-10#0",
+            "9-14#3"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "Which nation contains the majority of the amazon forest?",
+      "answers": [
+        "Brazil"
+      ],
+      "title": "Amazon rainforest",
+      "outputs": {
+        "closed-book": {
+          "answer": "Brazil",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Brazil",
+          "sources": [
+            "10-0#0",
+            "10-18#0",
+            "10-7#0",
+            "10-6#1",
+            "10-11#1"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Brazil",
+          "sources": [
+            "10-0#0",
+            "10-0#1",
+            "10-12#0",
+            "10-7#0",
+            "10-16#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What period did plates reverse directions to compress the Tethys floor?",
+      "answers": [
+        "Jurassic Period"
+      ],
+      "title": "Rhine",
+      "outputs": {
+        "closed-book": {
+          "answer": "Oligocene-Pliocene",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Jurassic Period",
+          "sources": [
+            "28-24#0",
+            "15-1#0",
+            "11-10#1",
+            "11-10#0",
+            "6-45#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Jurassic Period",
+          "sources": [
+            "28-24#0",
+            "15-1#0",
+            "11-10#1",
+            "15-2#0",
+            "6-5#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "How many times less is the strenght of the weak field compared to the strong?",
+      "answers": [
+        "1013"
+      ],
+      "title": "Force",
+      "outputs": {
+        "closed-book": {
+          "answer": "100 times less",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "10^13",
+          "sources": [
+            "34-33#0",
+            "34-1#0",
+            "10-15#0",
+            "18-20#0",
+            "21-18#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "10^13",
+          "sources": [
+            "34-33#0",
+            "34-1#0",
+            "34-21#0",
+            "21-18#0",
+            "34-32#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "In what form are most hospital medications?",
+      "answers": [
+        "unit-dose",
+        "unit-dose, or a single dose of medicine"
+      ],
+      "title": "Pharmacy",
+      "outputs": {
+        "closed-book": {
+          "answer": "Prescription drugs.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "unit-dose",
+          "sources": [
+            "16-9#0",
+            "16-9#1",
+            "16-8#0",
+            "16-17#0",
+            "16-19#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "unit-dose",
+          "sources": [
+            "16-9#0",
+            "16-8#0",
+            "16-9#1",
+            "16-10#0",
+            "16-19#1"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "Beginning how many years ago did the amazon rainforest extend 45 degrees south?",
+      "answers": [
+        "66\u201334",
+        "66\u201334 Mya"
+      ],
+      "title": "Amazon rainforest",
+      "outputs": {
+        "closed-book": {
+          "answer": "10,000 years ago",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "66-34 Mya",
+          "sources": [
+            "10-1#0",
+            "10-4#0",
+            "10-3#0",
+            "10-6#1",
+            "10-3#1"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "66-34 Mya",
+          "sources": [
+            "10-1#0",
+            "10-3#0",
+            "10-3#1",
+            "10-6#1",
+            "10-2#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What were the structures built by the Soviets typical of?",
+      "answers": [
+        "an Eastern Bloc city"
+      ],
+      "title": "Warsaw",
+      "outputs": {
+        "closed-book": {
+          "answer": "Socialist realism.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Eastern Bloc city buildings",
+          "sources": [
+            "32-11#0",
+            "21-15#0",
+            "11-27#0",
+            "32-17#0",
+            "18-10#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Eastern Bloc city buildings",
+          "sources": [
+            "32-11#0",
+            "32-16#0",
+            "32-19#0",
+            "32-17#0",
+            "21-8#1"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "As a person gets older, what does the skin produce less of?",
+      "answers": [
+        "vitamin D",
+        "vitamin D."
+      ],
+      "title": "Immune system",
+      "outputs": {
+        "closed-book": {
+          "answer": "Collagen",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "cholecalciferol",
+          "sources": [
+            "25-25#0",
+            "22-25#0",
+            "15-6#0",
+            "24-43#0",
+            "22-25#1"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "less cholecalciferol",
+          "sources": [
+            "25-25#0",
+            "25-29#0",
+            "22-43#0",
+            "15-11#0",
+            "25-9#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "Who was Jacksonville's mayor at the time of the consolidation?",
+      "answers": [
+        "Hans Tanzler"
+      ],
+      "title": "Jacksonville, Florida",
+      "outputs": {
+        "closed-book": {
+          "answer": "John Alcorn",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Hans Tanzler",
+          "sources": [
+            "21-13#0",
+            "21-0#0",
+            "21-10#0",
+            "21-12#0",
+            "32-30#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "Hans Tanzler",
+          "sources": [
+            "21-13#0",
+            "21-12#0",
+            "21-0#0",
+            "21-10#0",
+            "21-5#1"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "When was the first Sino-Japanese War?",
+      "answers": [
+        "1894"
+      ],
+      "title": "Imperialism",
+      "outputs": {
+        "closed-book": {
+          "answer": "1894",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "1894",
+          "sources": [
+            "31-29#0",
+            "12-2#0",
+            "31-29#1",
+            "12-5#0",
+            "8-18#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "1894",
+          "sources": [
+            "31-29#0",
+            "24-13#0",
+            "24-12#0",
+            "33-0#0",
+            "31-29#1"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "When did Khan establish the Great Yuan?",
+      "answers": [
+        "1271"
+      ],
+      "title": "Yuan dynasty",
+      "outputs": {
+        "closed-book": {
+          "answer": "1271",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "1271",
+          "sources": [
+            "24-2#1",
+            "24-2#0",
+            "24-1#0",
+            "24-3#0",
+            "24-0#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "1271",
+          "sources": [
+            "24-0#0",
+            "24-2#0",
+            "24-2#1",
+            "24-26#1",
+            "24-16#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "In what year did Priestley publish the findings of his experiments?",
+      "answers": [
+        "1775"
+      ],
+      "title": "Oxygen",
+      "outputs": {
+        "closed-book": {
+          "answer": "1772",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "1775",
+          "sources": [
+            "7-3#1",
+            "7-3#0",
+            "7-11#0",
+            "18-3#0",
+            "26-22#1"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "1775",
+          "sources": [
+            "7-3#0",
+            "7-11#0",
+            "7-3#1",
+            "23-19#1",
+            "7-13#0"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What is the most snow Fresno has ever had?",
+      "answers": [
+        "2.2 inches",
+        "2.2 inches (0.06 m)"
+      ],
+      "title": "Fresno, California",
+      "outputs": {
+        "closed-book": {
+          "answer": "2016-2017 snowstorm",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "2.2 inches (0.06 m)",
+          "sources": [
+            "12-20#1",
+            "12-20#0",
+            "12-6#0",
+            "12-15#0",
+            "12-2#0"
+          ],
+          "gold_retrieved": true
+        },
+        "hybrid-neural+ce": {
+          "answer": "2.2 inches (0.06 m)",
+          "sources": [
+            "12-20#0",
+            "12-19#0",
+            "12-20#1",
+            "12-0#0",
+            "12-19#1"
+          ],
+          "gold_retrieved": true
+        }
+      }
+    },
+    {
+      "question": "What is used in photosynthesis and released by cellular respiration? ",
+      "answers": [],
+      "title": "Oxygen",
+      "outputs": {
+        "closed-book": {
+          "answer": "Carbon dioxide",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "oxygen",
+          "sources": [
+            "7-1#0",
+            "7-29#0",
+            "7-15#0",
+            "1-12#1",
+            "7-34#0"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "oxygen",
+          "sources": [
+            "7-1#0",
+            "7-29#0",
+            "7-21#0",
+            "7-15#0",
+            "25-9#1"
+          ],
+          "gold_retrieved": false
+        }
+      }
+    },
+    {
+      "question": "How many households had someone alone under the age of 18?",
+      "answers": [],
+      "title": "Fresno, California",
+      "outputs": {
+        "closed-book": {
+          "answer": "25%",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "29.7%",
+          "sources": [
+            "21-20#0",
+            "12-22#0",
+            "9-16#2",
+            "9-33#1",
+            "3-7#1"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "12,344",
+          "sources": [
+            "12-22#0",
+            "21-20#0",
+            "9-33#1",
+            "29-35#0",
+            "9-16#2"
+          ],
+          "gold_retrieved": false
+        }
+      }
+    },
+    {
+      "question": "What lake contains part of the Rhine Falls?",
+      "answers": [],
+      "title": "Rhine",
+      "outputs": {
+        "closed-book": {
+          "answer": "Lake Constance",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Lake Constance",
+          "sources": [
+            "28-8#0",
+            "28-7#0",
+            "28-3#0",
+            "28-5#0",
+            "28-6#0"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "Lake Constance",
+          "sources": [
+            "28-8#0",
+            "28-6#0",
+            "28-7#0",
+            "28-4#0",
+            "28-5#0"
+          ],
+          "gold_retrieved": false
+        }
+      }
+    },
+    {
+      "question": "When was the random number theorem proven?",
+      "answers": [],
+      "title": "Prime number",
+      "outputs": {
+        "closed-book": {
+          "answer": "1953",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "around 300 BC",
+          "sources": [
+            "27-2#0",
+            "27-14#0",
+            "27-18#0",
+            "27-11#0",
+            "27-17#0"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "1859",
+          "sources": [
+            "27-2#0",
+            "27-8#0",
+            "27-18#0",
+            "27-17#0",
+            "1-47#0"
+          ],
+          "gold_retrieved": false
+        }
+      }
+    },
+    {
+      "question": "How is error checking involved in delivery? ",
+      "answers": [],
+      "title": "Packet switching",
+      "outputs": {
+        "closed-book": {
+          "answer": "Error checking verifies data accuracy during transmission or storage.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Connection identifier and negotiation between endpoints.",
+          "sources": [
+            "13-6#0",
+            "13-8#0",
+            "28-43#0",
+            "30-24#1",
+            "13-10#0"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "Connection-oriented transmission negotiates packets with endpoints for ordered delivery and error checking.",
+          "sources": [
+            "13-6#0",
+            "13-5#0",
+            "27-9#0",
+            "13-8#0",
+            "18-18#0"
+          ],
+          "gold_retrieved": false
+        }
+      }
+    },
+    {
+      "question": "The down turned boat skylights are located in what lobby?",
+      "answers": [],
+      "title": "Scottish Parliament",
+      "outputs": {
+        "closed-book": {
+          "answer": "Grand Hotel lobby",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Garden Lobby",
+          "sources": [
+            "29-5#0",
+            "29-5#1",
+            "34-16#1",
+            "15-0#0",
+            "33-27#0"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "Garden Lobby",
+          "sources": [
+            "29-5#0",
+            "29-5#1",
+            "34-16#1",
+            "12-6#0",
+            "15-0#0"
+          ],
+          "gold_retrieved": false
+        }
+      }
+    },
+    {
+      "question": "What process attributes old wealth to those that already have it?",
+      "answers": [],
+      "title": "Economic inequality",
+      "outputs": {
+        "closed-book": {
+          "answer": "Inheritance",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Rent-seeking",
+          "sources": [
+            "22-17#0",
+            "22-18#1",
+            "22-18#0",
+            "8-11#0",
+            "22-0#1"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "rent-seeking",
+          "sources": [
+            "22-17#0",
+            "22-18#1",
+            "22-40#0",
+            "22-38#0",
+            "22-1#0"
+          ],
+          "gold_retrieved": false
+        }
+      }
+    },
+    {
+      "question": "The referendum to establish a devolved Scottish Assembly succeeded in what year?",
+      "answers": [],
+      "title": "Scottish Parliament",
+      "outputs": {
+        "closed-book": {
+          "answer": "2014",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "1979",
+          "sources": [
+            "29-3#0",
+            "29-2#0",
+            "29-4#0",
+            "29-0#0",
+            "29-22#0"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "1979",
+          "sources": [
+            "29-3#0",
+            "29-0#0",
+            "29-4#0",
+            "29-2#0",
+            "29-22#0"
+          ],
+          "gold_retrieved": false
+        }
+      }
+    },
+    {
+      "question": "What percentage of the student body was affected by grade inflation in 2004?",
+      "answers": [],
+      "title": "Harvard University",
+      "outputs": {
+        "closed-book": {
+          "answer": "15%",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "60%",
+          "sources": [
+            "20-18#1",
+            "23-24#0",
+            "23-4#1",
+            "23-6#0",
+            "20-13#0"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "60%",
+          "sources": [
+            "20-18#1",
+            "23-21#0",
+            "4-23#0",
+            "4-17#0",
+            "19-14#0"
+          ],
+          "gold_retrieved": false
+        }
+      }
+    },
+    {
+      "question": "What are common outcomes of a project?",
+      "answers": [],
+      "title": "Construction",
+      "outputs": {
+        "closed-book": {
+          "answer": "Success or failure.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "structural collapse, cost overruns, litigation",
+          "sources": [
+            "18-5#0",
+            "18-16#0",
+            "18-17#0",
+            "18-11#0",
+            "16-9#1"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "structural collapse, cost overruns, litigation",
+          "sources": [
+            "18-5#0",
+            "18-14#1",
+            "18-14#0",
+            "18-16#0",
+            "18-11#0"
+          ],
+          "gold_retrieved": false
+        }
+      }
+    },
+    {
+      "question": "How many types of sediment particles have gained the most attention recently?",
+      "answers": [],
+      "title": "Ctenophora",
+      "outputs": {
+        "closed-book": {
+          "answer": "Five.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "three",
+          "sources": [
+            "11-8#0",
+            "10-16#0",
+            "34-32#0",
+            "1-34#0",
+            "34-1#0"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "three",
+          "sources": [
+            "11-8#0",
+            "28-33#0",
+            "10-3#0",
+            "10-16#0",
+            "28-31#0"
+          ],
+          "gold_retrieved": false
+        }
+      }
+    },
+    {
+      "question": "What is the cycle condenser sometimes called?",
+      "answers": [],
+      "title": "Steam engine",
+      "outputs": {
+        "closed-book": {
+          "answer": "Thermostatic expansion valve",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "practical Carnot cycle",
+          "sources": [
+            "6-45#0",
+            "6-18#0",
+            "6-23#0",
+            "6-0#0",
+            "6-40#0"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "practical Carnot cycle",
+          "sources": [
+            "6-45#0",
+            "6-23#0",
+            "6-45#1",
+            "6-0#0",
+            "6-18#0"
+          ],
+          "gold_retrieved": false
+        }
+      }
+    },
+    {
+      "question": "What cells do plants and animals both have?",
+      "answers": [],
+      "title": "Immune system",
+      "outputs": {
+        "closed-book": {
+          "answer": "All cells.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "cells bound by inter-cell connections and carpet-like basement membranes",
+          "sources": [
+            "25-27#0",
+            "25-36#0",
+            "11-5#0",
+            "11-6#0",
+            "11-0#0"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "cells bound by inter-cell connections and carpet-like basement membranes",
+          "sources": [
+            "25-27#0",
+            "11-5#0",
+            "11-6#0",
+            "25-36#0",
+            "11-29#1"
+          ],
+          "gold_retrieved": false
+        }
+      }
+    },
+    {
+      "question": "What is the immune system unable to distinguish from healthy tissue?",
+      "answers": [],
+      "title": "Immune system",
+      "outputs": {
+        "closed-book": {
+          "answer": "Antigens",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "pathogens",
+          "sources": [
+            "25-0#0",
+            "25-9#1",
+            "25-4#0",
+            "25-8#1",
+            "25-28#0"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "pathogens",
+          "sources": [
+            "25-0#0",
+            "25-28#0",
+            "25-4#0",
+            "25-1#0",
+            "25-44#0"
+          ],
+          "gold_retrieved": false
+        }
+      }
+    },
+    {
+      "question": "How many Huguenots were in France in the early 18th century?",
+      "answers": [],
+      "title": "Huguenot",
+      "outputs": {
+        "closed-book": {
+          "answer": "600,000",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "500,000",
+          "sources": [
+            "5-8#0",
+            "5-25#0",
+            "5-31#0",
+            "27-5#0",
+            "5-9#0"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "500,000",
+          "sources": [
+            "5-25#0",
+            "5-8#0",
+            "5-0#0",
+            "5-31#0",
+            "5-16#0"
+          ],
+          "gold_retrieved": false
+        }
+      }
+    },
+    {
+      "question": "What are the second and third most populated megalopolis after Southern California?",
+      "answers": [],
+      "title": "Southern California",
+      "outputs": {
+        "closed-book": {
+          "answer": "Dallas-Fort Worth and Chicago.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Great Lakes Megalopolis and the Northeastern megalopolis",
+          "sources": [
+            "2-14#0",
+            "2-4#0",
+            "2-11#0",
+            "2-33#0",
+            "2-31#0"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "Great Lakes Megalopolis and the Northeastern megalopolis",
+          "sources": [
+            "2-14#0",
+            "2-4#0",
+            "2-23#0",
+            "2-31#0",
+            "2-2#0"
+          ],
+          "gold_retrieved": false
+        }
+      }
+    },
+    {
+      "question": "In what year did Huguenot refugees first settle in Norwich?",
+      "answers": [],
+      "title": "Huguenot",
+      "outputs": {
+        "closed-book": {
+          "answer": "1635",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "1685",
+          "sources": [
+            "5-41#0",
+            "5-6#0",
+            "5-13#0",
+            "5-23#0",
+            "5-43#0"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "1671",
+          "sources": [
+            "5-41#0",
+            "5-4#0",
+            "5-42#0",
+            "5-5#0",
+            "5-6#0"
+          ],
+          "gold_retrieved": false
+        }
+      }
+    },
+    {
+      "question": "What evolved 5.3 billion years ago?",
+      "answers": [],
+      "title": "Oxygen",
+      "outputs": {
+        "closed-book": {
+          "answer": "Ancient bacteria",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "photosynthetic archaea and bacteria",
+          "sources": [
+            "7-28#0",
+            "7-25#0",
+            "28-27#0",
+            "21-20#0",
+            "28-31#0"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "photosynthetic archaea and bacteria",
+          "sources": [
+            "7-28#0",
+            "28-27#0",
+            "11-28#0",
+            "7-25#0",
+            "11-4#0"
+          ],
+          "gold_retrieved": false
+        }
+      }
+    },
+    {
+      "question": " What does colonialism and imperialism share?",
+      "answers": [],
+      "title": "Imperialism",
+      "outputs": {
+        "closed-book": {
+          "answer": "Exploitation of resources and control over territories.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "political and economic advantage",
+          "sources": [
+            "31-4#1",
+            "31-5#0",
+            "31-4#0",
+            "31-36#0",
+            "31-3#2"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "creating the idea behind conquest cooperating with colonialism",
+          "sources": [
+            "31-5#0",
+            "31-4#1",
+            "31-4#0",
+            "31-5#1",
+            "31-36#0"
+          ],
+          "gold_retrieved": false
+        }
+      }
+    },
+    {
+      "question": "What does kAp stand for?",
+      "answers": [],
+      "title": "Oxygen",
+      "outputs": {
+        "closed-book": {
+          "answer": "KAP stands for Key Access Point.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "I don't know",
+          "sources": [
+            "3-4#0",
+            "17-13#0",
+            "30-25#0",
+            "31-27#0",
+            "7-37#0"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "kilo amp\u00e8re",
+          "sources": [
+            "4-3#0",
+            "34-43#0",
+            "16-12#0",
+            "1-26#0",
+            "29-35#0"
+          ],
+          "gold_retrieved": false
+        }
+      }
+    },
+    {
+      "question": "What was first battle in 1745?",
+      "answers": [],
+      "title": "French and Indian War",
+      "outputs": {
+        "closed-book": {
+          "answer": "The Battle of Culloden.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Casimir Pulaski",
+          "sources": [
+            "32-47#0",
+            "33-40#0",
+            "21-6#1",
+            "0-11#1",
+            "21-6#0"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "Warszawa",
+          "sources": [
+            "33-0#0",
+            "33-1#0",
+            "33-40#0",
+            "32-47#0",
+            "33-6#0"
+          ],
+          "gold_retrieved": false
+        }
+      }
+    },
+    {
+      "question": "What type of motivators are achievement and outside determination considered?",
+      "answers": [],
+      "title": "Economic inequality",
+      "outputs": {
+        "closed-book": {
+          "answer": "Intrinsic and extrinsic.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "opportunity-based",
+          "sources": [
+            "34-5#1",
+            "8-16#0",
+            "22-6#0",
+            "19-8#0",
+            "6-5#1"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "opportunity-based",
+          "sources": [
+            "22-6#0",
+            "34-5#1",
+            "29-21#0",
+            "6-5#1",
+            "22-42#0"
+          ],
+          "gold_retrieved": false
+        }
+      }
+    },
+    {
+      "question": "\"Wrecking amendments\" are designed to encourage further what?",
+      "answers": [],
+      "title": "Scottish Parliament",
+      "outputs": {
+        "closed-book": {
+          "answer": "deviation",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "progress",
+          "sources": [
+            "29-27#0",
+            "9-4#0",
+            "31-19#1",
+            "29-15#0",
+            "23-10#0"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "parliamentary time",
+          "sources": [
+            "29-27#0",
+            "9-4#0",
+            "8-11#0",
+            "31-19#1",
+            "29-15#0"
+          ],
+          "gold_retrieved": false
+        }
+      }
+    },
+    {
+      "question": "What was the UK's least popular TV service in 2015?",
+      "answers": [],
+      "title": "Sky (United Kingdom)",
+      "outputs": {
+        "closed-book": {
+          "answer": "Sky News",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Freeview",
+          "sources": [
+            "3-8#0",
+            "3-19#0",
+            "3-20#0",
+            "9-38#2",
+            "29-24#0"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "Freeview",
+          "sources": [
+            "3-8#0",
+            "3-19#0",
+            "3-0#0",
+            "3-11#0",
+            "29-38#0"
+          ],
+          "gold_retrieved": false
+        }
+      }
+    },
+    {
+      "question": "What opportunity did Barack Obama support for Swedish children?",
+      "answers": [],
+      "title": "Private school",
+      "outputs": {
+        "closed-book": {
+          "answer": "Early childhood education program.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "private school voucher model",
+          "sources": [
+            "19-20#0",
+            "23-1#1",
+            "23-36#0",
+            "9-32#1",
+            "32-6#1"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "private school vouchers",
+          "sources": [
+            "19-20#0",
+            "9-32#1",
+            "20-8#0",
+            "23-28#0",
+            "23-1#1"
+          ],
+          "gold_retrieved": false
+        }
+      }
+    },
+    {
+      "question": "What is operated by Academic Colleges Group in Wanganui?",
+      "answers": [],
+      "title": "Private school",
+      "outputs": {
+        "closed-book": {
+          "answer": "Wanganui Regional Hospital",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "international school ACG New Zealand International College",
+          "sources": [
+            "19-15#1",
+            "19-15#0",
+            "13-17#0",
+            "19-2#1",
+            "30-34#1"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "ACG New Zealand International College",
+          "sources": [
+            "19-15#1",
+            "19-15#0",
+            "23-18#0",
+            "23-13#0",
+            "23-14#0"
+          ],
+          "gold_retrieved": false
+        }
+      }
+    },
+    {
+      "question": "What is submitted to only part of Parliament for a full debate?",
+      "answers": [],
+      "title": "Scottish Parliament",
+      "outputs": {
+        "closed-book": {
+          "answer": "Bill",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Stage 1",
+          "sources": [
+            "29-26#0",
+            "29-25#0",
+            "29-11#1",
+            "29-17#0",
+            "29-27#0"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "Stage 1",
+          "sources": [
+            "29-26#0",
+            "29-27#0",
+            "29-17#0",
+            "29-12#0",
+            "29-10#0"
+          ],
+          "gold_retrieved": false
+        }
+      }
+    },
+    {
+      "question": " What was the Yuan dynasty called in Japanese?",
+      "answers": [],
+      "title": "Yuan dynasty",
+      "outputs": {
+        "closed-book": {
+          "answer": "Heianky\u014d",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Great Yuan",
+          "sources": [
+            "24-2#1",
+            "24-26#1",
+            "24-1#0",
+            "24-2#0",
+            "24-26#0"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "Great Yuan",
+          "sources": [
+            "24-0#0",
+            "24-1#0",
+            "24-2#0",
+            "24-2#1",
+            "24-26#0"
+          ],
+          "gold_retrieved": false
+        }
+      }
+    },
+    {
+      "question": "Which organization does the UNFCCC processes support?",
+      "answers": [],
+      "title": "Intergovernmental Panel on Climate Change",
+      "outputs": {
+        "closed-book": {
+          "answer": "The United Nations Framework Convention on Climate Change (UNFCCC) processes support it.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "Intergovernmental Panel on Climate Change",
+          "sources": [
+            "26-0#0",
+            "26-10#0",
+            "15-16#0",
+            "6-45#0",
+            "33-23#1"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "Intergovernmental Panel on Climate Change (IPCC)",
+          "sources": [
+            "26-10#0",
+            "26-0#0",
+            "26-3#0",
+            "26-2#0",
+            "26-20#0"
+          ],
+          "gold_retrieved": false
+        }
+      }
+    },
+    {
+      "question": "Was this concept originally intended to be an application only meant for use by the military?",
+      "answers": [],
+      "title": "Packet switching",
+      "outputs": {
+        "closed-book": {
+          "answer": "Yes.",
+          "sources": [],
+          "gold_retrieved": false
+        },
+        "bm25": {
+          "answer": "No",
+          "sources": [
+            "9-29#0",
+            "34-2#0",
+            "6-27#0",
+            "27-24#0",
+            "30-28#0"
+          ],
+          "gold_retrieved": false
+        },
+        "hybrid-neural+ce": {
+          "answer": "no",
+          "sources": [
+            "27-20#0",
+            "31-0#0",
+            "8-15#0",
+            "13-0#0",
+            "6-27#0"
+          ],
+          "gold_retrieved": false
+        }
+      }
+    }
+  ]
+}

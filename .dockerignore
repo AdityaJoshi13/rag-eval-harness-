@@ -1,0 +1,6 @@
+.git
+data/*.json
+results
+docs
+tests
+__pycache__

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG evaluation harness: results</title>
+<style>
+  :root { --ink:#1d2433; --muted:#5b6578; --line:#e3e6ec; --bar:#3b6fd8; --bar2:#9db6ec; --bg:#fff; --panel:#f6f7f9; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#e8ebf1; --muted:#a3abba; --line:#2c3240; --bar:#6f9bf0; --bar2:#3f5a91; --bg:#12151c; --panel:#1a1e27; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.55 system-ui, -apple-system, Segoe UI, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; margin: 0 0 6px; } h2 { font-size: 19px; margin: 36px 0 10px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .kpis { display:grid; grid-template-columns: repeat(auto-fit, minmax(170px,1fr)); gap: 12px; }
+  .kpi { background: var(--panel); border-radius: 10px; padding: 14px 16px; }
+  .kpi b { display:block; font-size: 24px; font-variant-numeric: tabular-nums; } .kpi span { color: var(--muted); font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--line); } th:first-child, td:first-child { text-align: left; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; }
+  .best { font-weight: 700; }
+  .chart svg { width: 100%; height: auto; } .chart text { fill: var(--ink); font-size: 12px; } .chart .axis { fill: var(--muted); }
+  .note { color: var(--muted); font-size: 13px; }
+  .sample { border-top: 1px solid var(--line); padding: 10px 0; } .sample q { font-weight: 600; quotes: none; }
+  .pill { display:inline-block; padding: 1px 8px; border-radius: 99px; background: var(--panel); font-size: 12px; color: var(--muted); margin-right: 6px; }
+  select, input { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
+  a { color: var(--bar); }
+  code { background: var(--panel); padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>RAG evaluation harness</h1>
+  <p class="sub">Hybrid retrieval (BM25 + FAISS), reranking and a LangChain answer chain, measured on the
+  SQuAD 2.0 dev set: <span id="meta">loading…</span></p>
+
+  <div class="kpis" id="kpis"></div>
+
+  <h2>Retrieval: is the passage with the answer found?</h2>
+  <p class="note">Every answerable question in SQuAD 2.0 dev, searched against all chunks of its 35 Wikipedia articles.
+  hit@k = share of questions whose gold passage is in the top k; MRR@10 = mean of 1/rank.</p>
+  <div class="chart" id="chart"></div>
+  <table id="retrieval"></table>
+
+  <h2>Answers</h2>
+  <div id="generation"><p class="note">No answer evaluation has been run yet.</p></div>
+
+  <h2>Browse answers</h2>
+  <p class="note">The fixed evaluation sample, with each set-up's answer. Unanswerable questions should get "I don't know".</p>
+  <p><input id="filter" placeholder="Filter questions…" size="30"> <select id="which"><option value="all">All questions</option><option value="ans">Answerable</option><option value="una">Unanswerable</option></select></p>
+  <div id="samples"></div>
+
+  <p class="note" style="margin-top:40px">Data: SQuAD 2.0 (Rajpurkar et al., 2018), CC BY-SA 4.0. Code and method: see the repository README.</p>
+</main>
+<script>
+const pct = v => (100 * v).toFixed(1) + "%";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function retrievalTable(r) {
+  const cols = ["hit@1", "hit@3", "hit@5", "hit@10", "mrr@10", "median_latency_ms"];
+  const names = Object.keys(r.configs);
+  const best = {};
+  cols.slice(0, 5).forEach(c => best[c] = Math.max(...names.map(n => r.configs[n][c])));
+  let h = "<tr><th>Set-up</th>" + cols.map(c => `<th>${c === "median_latency_ms" ? "median ms" : c}</th>`).join("") + "</tr>";
+  for (const n of names) {
+    const row = r.configs[n];
+    h += `<tr><td>${esc(n)}</td>` + cols.map(c => {
+      const v = row[c];
+      const txt = c === "median_latency_ms" ? v.toFixed(1) : c === "mrr@10" ? v.toFixed(3) : pct(v);
+      return `<td class="${best[c] === v ? "best" : ""}">${txt}</td>`;
+    }).join("") + "</tr>";
+  }
+  document.getElementById("retrieval").innerHTML = h;
+}
+
+function chart(r) {
+  const names = Object.keys(r.configs), ks = ["hit@1", "hit@5"];
+  const W = 900, rowH = 46, left = 130, H = names.length * rowH + 40, scale = v => left + v * (W - left - 60);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="hit@1 and hit@5 by retrieval set-up">`;
+  [0, .25, .5, .75, 1].forEach(t => s += `<line x1="${scale(t)}" x2="${scale(t)}" y1="10" y2="${H - 24}" stroke="currentColor" opacity=".12"/><text class="axis" x="${scale(t)}" y="${H - 8}" text-anchor="middle">${t * 100}%</text>`);
+  names.forEach((n, i) => {
+    const y = 14 + i * rowH;
+    s += `<text x="${left - 10}" y="${y + 18}" text-anchor="end">${esc(n)}</text>`;
+    ks.forEach((k, j) => {
+      const v = r.configs[n][k], yy = y + j * 16;
+      s += `<rect x="${left}" y="${yy}" width="${scale(v) - left}" height="13" rx="2" fill="var(${j ? "--bar2" : "--bar"})"/>`;
+      s += `<text x="${scale(v) + 6}" y="${yy + 11}">${k} ${pct(v)}</text>`;
+    });
+  });
+  document.getElementById("chart").innerHTML = s + "</svg>";
+}
+
+function generation(g) {
+  const names = Object.keys(g.configs);
+  const cols = [["f1", "F1"], ["exact_match", "Exact match"], ["abstain_on_unanswerable", "Says “I don't know” when it should"],
+                ["false_abstain_on_answerable", "Refuses answerable"], ["faithfulness", "Faithfulness"], ["mean_latency_s", "Seconds / question"]];
+  let h = `<p class="note">${g.questions} questions (${g.answerable} answerable, ${g.unanswerable} unanswerable), answered by <code>${esc(g.llm)}</code> on a ${esc(g.machine)}.</p><table><tr><th>Set-up</th>` +
+          cols.map(c => `<th>${c[1]}</th>`).join("") + "</tr>";
+  for (const n of names) {
+    const m = g.configs[n];
+    h += `<tr><td>${esc(n)}</td>` + cols.map(([c]) => m[c] === undefined ? "<td>–</td>" : `<td>${c === "mean_latency_s" ? m[c].toFixed(2) : pct(m[c])}</td>`).join("") + "</tr>";
+  }
+  document.getElementById("generation").innerHTML = h + "</table>";
+  const render = () => {
+    const f = document.getElementById("filter").value.toLowerCase(), w = document.getElementById("which").value;
+    const items = g.samples.filter(x => x.question.toLowerCase().includes(f) && (w === "all" || (w === "ans") === x.answers.length > 0)).slice(0, 60);
+    document.getElementById("samples").innerHTML = items.map(x => `<div class="sample"><q>${esc(x.question)}</q>
+      <div><span class="pill">${esc(x.title)}</span><span class="pill">gold: ${x.answers.length ? esc(x.answers.join(" / ")) : "unanswerable"}</span></div>` +
+      Object.entries(x.outputs).map(([k, o]) => `<div><b>${esc(k)}:</b> ${esc(o.answer)}${o.sources.length ? ` <span class="note">(${o.gold_retrieved ? "gold passage retrieved" : "gold passage not retrieved"})</span>` : ""}</div>`).join("") + "</div>").join("");
+  };
+  document.getElementById("filter").oninput = render; document.getElementById("which").onchange = render; render();
+}
+
+async function load(name) { try { const r = await fetch(`data/${name}.json`); return r.ok ? r.json() : null; } catch { return null; } }
+(async () => {
+  const [r, g] = await Promise.all([load("retrieval"), load("generation")]);
+  if (r) {
+    document.getElementById("meta").textContent = `${r.questions.toLocaleString()} questions over ${r.chunks.toLocaleString()} chunks (run ${r.date}).`;
+    const bestName = Object.keys(r.configs).reduce((a, b) => r.configs[a]["mrr@10"] >= r.configs[b]["mrr@10"] ? a : b);
+    const k = [["Questions evaluated", r.questions.toLocaleString()], ["Chunks indexed", r.chunks.toLocaleString()],
+               [`Best hit@5 (${bestName})`, pct(r.configs[bestName]["hit@5"])], [`Best MRR@10 (${bestName})`, r.configs[bestName]["mrr@10"].toFixed(3)]];
+    if (g) { const bg = Object.keys(g.configs).reduce((a, b) => g.configs[a].f1 >= g.configs[b].f1 ? a : b); k.push([`Answer F1 (${bg})`, pct(g.configs[bg].f1)]); }
+    document.getElementById("kpis").innerHTML = k.map(([l, v]) => `<div class="kpi"><b>${v}</b><span>${esc(l)}</span></div>`).join("");
+    retrievalTable(r); chart(r);
+  }
+  if (g) generation(g);
+})();
+</script>
+</body>
+</html>

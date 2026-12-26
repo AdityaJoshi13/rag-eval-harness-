@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-26",
+  "dataset": "SQuAD 2.0 dev",
+  "questions": 5928,
+  "chunks": 1724,
+  "configs": {
+    "bm25": {
+      "searcher": "bm25",
+      "hit@1": 0.7844,
+      "hit@3": 0.9001,
+      "hit@5": 0.927,
+      "hit@10": 0.9501,
+      "mrr@10": 0.8466,
+      "median_latency_ms": 1.18
+    },
+    "dense": {
+      "searcher": "dense:lsa-tfidf-svd-384",
+      "hit@1": 0.5395,
+      "hit@3": 0.7316,
+      "hit@5": 0.7988,
+      "hit@10": 0.8686,
+      "mrr@10": 0.6498,
+      "median_latency_ms": 21.36
+    },
+    "hybrid": {
+      "searcher": "hybrid(bm25+dense:lsa-tfidf-svd-384)",
+      "hit@1": 0.6589,
+      "hit@3": 0.8192,
+      "hit@5": 0.8698,
+      "hit@10": 0.9265,
+      "mrr@10": 0.7509,
+      "median_latency_ms": 25.87
+    },
+    "hybrid+rerank": {
+      "searcher": "hybrid(bm25+dense:lsa-tfidf-svd-384)+rerank:learned-gbdt",
+      "hit@1": 0.7815,
+      "hit@3": 0.8944,
+      "hit@5": 0.9162,
+      "hit@10": 0.9396,
+      "mrr@10": 0.8411,
+      "median_latency_ms": 30.64
+    },
+    "dense-neural": {
+      "searcher": "dense:BAAI/bge-small-en-v1.5",
+      "hit@1": 0.6886,
+      "hit@3": 0.8571,
+      "hit@5": 0.904,
+      "hit@10": 0.9435,
+      "mrr@10": 0.7805,
+      "median_latency_ms": 15.52
+    },
+    "hybrid-neural": {
+      "searcher": "hybrid(bm25+dense:BAAI/bge-small-en-v1.5)",
+      "hit@1": 0.7886,
+      "hit@3": 0.9182,
+      "hit@5": 0.9477,
+      "hit@10": 0.9735,
+      "mrr@10": 0.8573,
+      "median_latency_ms": 18.75
+    },
+    "hybrid-neural+ce": {
+      "searcher": "hybrid(bm25+dense:BAAI/bge-small-en-v1.5)+rerank:cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "hit@1": 0.8954,
+      "hit@3": 0.9668,
+      "hit@5": 0.9766,
+      "hit@10": 0.9836,
+      "mrr@10": 0.9313,
+      "median_latency_ms": 365.04
+    }
+  }
+}
